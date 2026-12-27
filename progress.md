@@ -5,7 +5,7 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 ## Done
 - 2026-12-20 Research: rules, resources and submission pages summarized in `docs/hackathon-brief.md`.
 - 2026-12-20 Ideation and two critique rounds with Claude Sonnet 5.5, GPT-6.3 Astra and Grok 4.7. Design and plan are at revision 2 in `docs/plans/`.
-- 2026-12-20 Confirmed: Cloud9 GC has 7 Lotus maps (5 earlier, 2 later), which matches GPT's yunie split. The yunie counts are not yet reproduced in this repo (Task 1.6).
+- 2026-12-20 Confirmed: Cloud9 GC has 7 Lotus maps (5 earlier, 2 later), which matches GPT's yunie split. Reproduced on 2026-12-27 (see below).
 - 2026-12-20 Phase 0:
   - Task 0.2: GRID data moved to `/Users/mukeshagrawal/.t3/projects/stl-hackathon-2026-grid-starter`.
   - Task 0.3: skeleton committed and pushed. It holds LICENSE, `.gitignore`, `.junie/guidelines.md`, `AI_SHOWCASE.md`, and `pipeline/` (uv, Python 3.14, polars 2.2, scipy 1.18, pytest).
