@@ -12,6 +12,11 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
   - Task 0.1, part: PyCharm, WebStorm and JetBrains Air installed with Homebrew.
 - Decision: test fixtures are built in `tmp_path` because `.gitignore` blocks `*.zst`. `web/` and `maps/` are created in their own tasks (2.1, 1.5).
 
+- 2026-12-27 Phase 1a, Tasks 1.1–1.4 and 1.6 done; 14 tests pass (`cd pipeline && uv run pytest -q`).
+  - The yunie result is reproduced: 14/47 earlier, 2/24 later, Fisher one-sided p = 0.036, label `dropped`.
+  - Decision: one anchor method (2 m + 15°) for all placeables. See the design.
+  - Schedule: about 3 days behind the plan (Phase 1b was due 27 Dec).
+
 ## Waiting on the user
 - Task 0.1: sign in to PyCharm, WebStorm and Air with the JetBrains account. Redeem the hackathon codes, or start the trial. Enable Junie. Join the Cloud9 Discord.
 - Task 0.1: open the repo once in PyCharm, so that the `.idea/` folder exists for commit.
@@ -19,4 +24,5 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next
-- Phase 1a, Task 1.1: the stream reader with prefilter. Do this work in PyCharm or Air, and log it in `AI_SHOWCASE.md`.
+- Task 1.5: callout zones and map outlines for Lotus, Haven and one more map.
+- Tasks 1.7–1.9: greedy anchors per team, trust labels, export.

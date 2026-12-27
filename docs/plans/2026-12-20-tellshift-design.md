@@ -37,7 +37,7 @@ Round 2 (critique): each model reviewed revision 1 as a tier-1 analyst and as a 
   - Cloud9 (VCT): 19 series and 45 games, all VCT Americas 2025, all 1 Hz.
   - Cloud9 GC: 9 series and 21 games, all Game Changers NA Split 2 2026, 5 Hz. Lotus: 7 maps.
   - The 7 Cloud9 GC Lotus maps, in date order: 2972877, 2972893, 2972904, 2972913, 2972924 | 2972926, 2972936.
-- GPT reproduced the yunie Vyse shear setup: anchor at series 2972904, round 19, (6509.6, 248.5, 317.8) cm, yaw −124.8°. Defense rounds with the setup: 14/47 on the first 5 Lotus maps, 3/24 on the last 2, or 2/24 with the pre-barrier rule. Task 1.6 re-runs this. It is not yet verified in this repo.
+- GPT reproduced the yunie Vyse shear setup: anchor at series 2972904, round 19, (6509.6, 248.5, 317.8) cm, yaw −124.8°. Defense rounds with the setup: 14/47 on the first 5 Lotus maps, 3/24 on the last 2, or 2/24 with the pre-barrier rule. **Verified on 2026-12-27** by `pipeline/tests/test_real_data.py`: same anchor, 14/47 and 2/24. Per map: 0/9, 4/11, 1/8, 7/12, 2/7 | 1/12, 1/12. Fisher one-sided p = 0.036, so the rules below give `dropped`. The match strip must show that the earlier rate comes mostly from 2 of 5 maps.
 
 ## Users and the weekly loop
 
@@ -53,7 +53,7 @@ Weekly reason to return: "Changed since your last prep". The analyst saves a sna
 
 ## Product scope
 
-**Placeable utility only, two kinds:**
+**Placeable utility only.** Decision 2026-12-27: all placeables use one method, an anchor of position (2 m) plus aim (15°). A cast from the same spot with the same aim places the same utility, so a separate zone method for thrown utility is not needed. Zones remain for labels and for 1 Hz data. The two kinds below still decide the UI label:
 
 - **Feet-placed** (the origin is near the placement): Killjoy alarmbot and turret, Deadlock sonic sensor, Vyse razorvine. Use anchor clusters: 2 m in XYZ, plus 15° of wrapped yaw where aim matters.
 - **Thrown or wall** (the origin is a throw spot): Cypher trapwire and cage, Killjoy nanoswarm, Chamber trademark, Vyse shear. Group by **callout zone of the origin, plus aim direction**. The label says "cast from zone X, aimed toward Y" and never claims a landing spot.

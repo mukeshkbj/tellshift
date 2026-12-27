@@ -17,3 +17,13 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **What happened:** three models (Claude Sonnet 5.5, GPT-6.3 Astra, Grok 4.7) proposed ideas independently from one shared brief. All three chose Category 1. A second round reviewed the design as a pro analyst and as a judge.
 - **Human correction:** two models disagreed on whether the yunie Vyse result could be reproduced. A check of `meta/games.csv` showed 7 Cloud9 GC Lotus maps, which matched the split one model used.
 - **Result:** design revision 2, which adds frozen setup definitions, the pre-barrier rule and backtesting.
+
+### 2026-12-27: Stream reader, round index, cast table, setup rule (Tasks 1.1–1.4)
+- **Tool:** Claude agent, test-first.
+- **What happened:** the agent inspected real event shapes before writing code. It found that `round-ended-freezetime` and `team-won-round` name only the round, so the round index takes the game from the last `game-started-round`. It also found that GRID rules block all `.zst` files in git, so test fixtures are built in a temporary folder.
+- **Check:** series 2972904 gives Lotus 20, Summit 19 and Split 24 rounds, the same as `meta/games.csv`. The rolled-back game is dropped.
+
+### 2026-12-27: Reproducing a claim from another model (Task 1.6)
+- **Goal:** confirm GPT-6.3 Astra's yunie Vyse shear result before using it in the demo. Grok 4.7 had said the result could not be reproduced.
+- **What happened:** `tests/test_real_data.py` re-derives it from raw data. The test finds the same anchor (series 2972904, round 19) and the same counts: 14/47 on the first 5 Lotus maps and 2/24 on the last 2.
+- **Human judgement:** the per-map counts (0/9, 4/11, 1/8, 7/12, 2/7) show that the earlier rate comes mostly from 2 maps. A single "fading" headline would mislead, so the UI shows a match strip.
