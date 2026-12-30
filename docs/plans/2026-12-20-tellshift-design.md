@@ -1,6 +1,37 @@
-# TellShift: design (revision 2)
+# TellShift: design (revision 3)
 
 Date: 2026-12-20. Category 1 (VALORANT / Game Changers tactical scouting). Facts about the hackathon are in [../hackathon-brief.md](../hackathon-brief.md).
+
+## Revision 3 (2026-12-30): scope for the last 11 days
+
+This section overrides the later sections where they conflict. Claude Sonnet 5.5 and GPT-6.3 Astra advised on it. Grok 4.7 and Gemini could not run (a paid plan is needed, and the quota was used up).
+
+**Scope:** Lotus only, defense, Game Changers data (5 Hz). The product is one screen and one export:
+
+1. **Frozen report.** Pick a team preset. The map shows the setups found on the earlier Lotus maps, each with k/n. The definitions are frozen at a cutoff.
+2. **Reveal later maps.** A control reveals the maps after the cutoff. The match strip gains the new cells, each setup gets its label, and the "any cast of this ability" rate shows next to the frozen setup. This answers "did they stop, or did they move it?". The control replaces the separate backtest screen.
+3. **Practice card.** Pin a setup, write one practice instruction, and export a PNG with the evidence and the round references.
+
+**Windows:** "later" means the maps after a fixed cutoff for each preset, not "the last 3 maps".
+
+**Cut:** Haven and any third map, 1 Hz data, the map-pool home page, filters except team and ability, the snapshot diff, PDF export, outcome correlation, callout-zone polygons (fixed text labels on the outline replace them), and per-round mini-maps (a text evidence list replaces them).
+
+**Verified demo stories** (`pipeline/tests/test_real_data.py`, 2026-12-30):
+
+| Preset | Frozen setup | Earlier | Later | Any shear cast, earlier → later | Label |
+|---|---|---|---|---|---|
+| Cloud9 GC, yunie, Vyse shear | 2972904 R19 | 14/47 (5 maps) | 2/24 (2 maps) | 39/47 → 22/24 | `dropped`: the setup moved, the ability stayed |
+| :3, Elab0rate, Vyse shear | 2934541 R10 | 16/24 (2 maps) | 6/12 (1 map) | not measured | `holds`, one later eligible map |
+
+On the second later map for :3 (2972904, against Cloud9 GC), Elab0rate played Chamber. The UI marks that map "not eligible: different agent".
+
+**Video, under 3:00:**
+1. The problem: one practice session before Lotus, so which habit is still worth practicing?
+2. The :3 preset: Elab0rate's shear setup at 16/24, freeze, reveal 6/12, label `holds`. The Chamber map shows as not eligible.
+3. The yunie preset: 14/47, reveal 2/24, but any shear cast stays at 22/24. The setup moved.
+4. The match strip: 0/9, 4/11, 1/8, 7/12, 2/7 | 1/12, 1/12. Most earlier hits come from 2 maps.
+5. Pin, write the instruction, export the card. Add the tester quote if one exists.
+6. JetBrains: PyCharm debugger and tests, WebStorm, one real Junie or Air correction.
 
 ## Promise
 

@@ -19,12 +19,14 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 
 - 2026-12-30 Both hackathon codes redeemed: All Products Pack and JetBrains AI Ultimate, each active until 28 Feb 2027. No payment method is on file, so neither should renew; cancel both before 28 Feb to be sure.
 
+- 2026-12-30 `.idea/` committed. Round 3 replan (Sonnet 5.5, GPT-6.3 Astra) written as design revision 3 and plan revision 3: Lotus only, frozen report, reveal, practice card, core build by 5 Jan.
+- 2026-12-30 GPT's two new stories verified as data tests (15 tests pass): yunie any shear 39/47 → 22/24; Elab0rate 16/24 → 6/12, `holds`.
+
 ## Waiting on the user
 - Task 0.1: sign in to PyCharm, WebStorm and Air with the JetBrains account. Enable Junie. Join the Cloud9 Discord.
-- Task 0.1: open the repo once in PyCharm, so that the `.idea/` folder exists for commit.
+- R0: set the PyCharm interpreter to `pipeline/.venv/bin/python`, run the tests from PyCharm, and confirm the Air sign-in.
 - Task 0.4: send the clarification request on hosting aggregates, and record the answer here.
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next
-- Task 1.5: callout zones and map outlines for Lotus, Haven and one more map.
-- Tasks 1.7–1.9: greedy anchors per team, trust labels, export.
+- R1 trust labels and R2 preset export (31 Dec), started from PyCharm with Junie or from Air.
