@@ -7,8 +7,8 @@ def _rows(data_dir: Path, name: str):
         yield from (r for r in csv.DictReader(f) if r.get("title", "val") == "val")
 
 
-def valid_games(data_dir: Path) -> set[str]:
-    return {r["game_id"] for r in _rows(data_dir, "meta/games.csv") if r["session_valid"] == "True" and r["finished"] == "True"}
+def valid_games(data_dir: Path) -> dict[str, dict]:
+    return {r["game_id"]: r for r in _rows(data_dir, "meta/games.csv") if r["session_valid"] == "True" and r["finished"] == "True"}
 
 
 def roster(data_dir: Path) -> dict[tuple[str, str], tuple[str, str]]:
@@ -16,10 +16,7 @@ def roster(data_dir: Path) -> dict[tuple[str, str], tuple[str, str]]:
 
 
 def series(data_dir: Path) -> dict[str, dict]:
-    return {
-        r["series_id"]: {**r, "low_rate": r["event"].startswith("VCT Americas") and "2025" in r["event"]}
-        for r in _rows(data_dir, "val/series.csv")
-    }
+    return {r["series_id"]: r for r in _rows(data_dir, "val/series.csv")}
 
 
 def data_dir() -> Path:

@@ -2,7 +2,7 @@ from pathlib import Path
 
 from tellshift.read import iter_events
 
-TYPES = {"game-started-round", "round-ended-freezetime", "team-won-round", "series-!started-game"}
+TYPES = {"game-started-round", "round-ended-freezetime", "game-ended-round", "series-!started-game"}
 
 
 def build_rounds(path: Path) -> list[dict]:
@@ -17,13 +17,13 @@ def build_rounds(path: Path) -> list[dict]:
                 n = e["target"]["state"]["sequenceNumber"]
                 rounds[(env.session, game, n)] = {
                     "series_id": env.series_id, "session": env.session, "game_id": game, "round_no": n,
-                    "map": g["map"]["name"], "patch": g["titleVersion"]["name"], "started_at": env.occurred_at,
-                    "freeze_end_at": None, "sides": {t["id"]: t["side"] for t in g["teams"]}, "winner_team_id": None, "bounds": g["map"].get("bounds"),
+                    "map": g["map"]["name"], "bounds": g["map"].get("bounds"), "started_at": env.occurred_at,
+                    "freeze_end_at": None, "ended_at": None, "sides": {t["id"]: t["side"] for t in g["teams"]},
                 }
             case "round-ended-freezetime":
                 rounds[(env.session, game, _round_no(e["actor"]))]["freeze_end_at"] = env.occurred_at
-            case "team-won-round":
-                rounds[(env.session, game, _round_no(e["target"]))]["winner_team_id"] = e["actor"]["id"]
+            case "game-ended-round":
+                rounds[(env.session, game, _round_no(e["target"]))]["ended_at"] = env.occurred_at
             case "series-!started-game":
                 rolled_back.add((env.session, e["target"]["id"]))
     return [r for k, r in rounds.items() if k[:2] not in rolled_back]

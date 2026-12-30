@@ -68,6 +68,13 @@
 - `python -m tellshift build` writes both files and prints the run time.
 - Unit test: a synthetic two-map input gives the expected strip and label. Data test: `out` for `yunie` contains the 14/47 → 2/24 setup.
 - Commit: `feat(pipeline): preset export`.
+- **Revised 2026-12-30 after review (GPT-6.3 Astra, Sonnet 5.5):** labels and JSON shape below supersede the bullets above.
+  - Each cast counts for its nearest setup only. Discovery needs 5 earlier rounds. "Any" counts every in-round cast of the ability.
+  - Labels are machine ids: `holds`, `dropped`, `declined_uncertain`, `inconclusive`, `too_little_data`, `no_later_data`. `label_text` holds the display words.
+  - `dropped` needs a decline of 10 points or more, 2 or more later maps, and a map-shuffle p ≤ 0.1. The shuffle repeats discovery for every way to pick the later maps from the eligible maps and counts splits with a decline as large. Yunie shear: p = 4/21, so `declined_uncertain`.
+  - `holds` needs earlier k ≥ 5 on 2 or more maps, later k ≥ 3, and a later rate ≥ 0.6 × the earlier rate.
+  - JSON: `schema`, `id`, `team`, `map`, `bounds`, `geometry`, `cutoff_index`, `maps[]` (series_id, date, opponent, later), `setups[]` (id, player, agent, ability, anchor with map index, `strip[]`, `frozen`, `revealed`, `rounds[]` with one row per eligible round: hit flag and the setup cast or the nearest other cast).
+  - Result: yunie 4 setups, Elab0rate 2 setups, 7.1 s.
 - **Done 2026-12-30.** Build time 6.1 s for both presets. Yunie: 8 setups; Elab0rate: 4 setups, including a razorvine setup at 10/24 → 0/12 (`dropped`). Open: the UI shows only setups with at least 5 earlier rounds (R5).
 
 ### R3: Lotus outline
@@ -75,6 +82,7 @@
 - Plot all Lotus cast positions from the supplement to `out/lotus_density.png`. Do not commit the plot.
 - Trace the outline as SVG path data in world cm by hand. Place 8–10 text labels (A Site, B Main, C Link and similar) at fixed points.
 - Visual check: draw the outline over the density plot, take a screenshot, and inspect it yourself.
+- **Changed and done 2026-12-30:** the outline is traced by code, not by hand (`tellshift/outline.py`, `python -m tellshift outline`, 196 s). It holds 14 rings from 243,047 casts in 330 Lotus games, plus 5 labels: A, B and C Site from plant clusters, and the two spawns. Visual check passed. Open: the user confirms the site letters against the in-game minimap.
 
 ### R4: Web scaffold (WebStorm)
 **Files:** `web/` (Vite React TS), `web/src/schema.ts`, `web/src/data.ts`.

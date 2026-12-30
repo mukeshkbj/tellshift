@@ -26,16 +26,17 @@ def build_casts(path: Path, rounds: list[dict], roster: dict[tuple[str, str], tu
             if i < 0 or frame is None:
                 continue
             rnd = by_game[c["game_id"]][i]
+            if rnd["ended_at"] and c["occurred_at"] > rnd["ended_at"]:
+                continue
             team, agent = roster[(c["game_id"], c["player_id"])]
             pos, view = frame["position"], frame["view"]
             rows.append({
                 "series_id": rnd["series_id"], "game_id": c["game_id"], "round_no": rnd["round_no"],
                 "player_id": c["player_id"], "team_id": team, "agent": agent, "side": rnd["sides"].get(team),
-                "ability": c["ability"], "occurred_at": c["occurred_at"],
+                "ability": c["ability"],
                 "t_freeze_s": _seconds(rnd["freeze_end_at"], c["occurred_at"]) if rnd["freeze_end_at"] else None,
                 "x": pos["x"], "y": pos["y"], "z": pos["z"],
                 "yaw": math.degrees(math.atan2(view["y"], view["x"])),
-                "quality": c["quality"], "in_grid": c["in_grid"],
             })
     return rows
 

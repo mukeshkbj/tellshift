@@ -25,11 +25,15 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - 2026-12-30 R1 trust labels and R2 preset export done; 23 tests pass. `uv run python -m tellshift build` writes `out/lotus/{yunie,elab0rate}.json` in 6.1 s. Built in T3 Code (Junie and Air have no CLI to drive from there).
 - 2026-12-30 Air signed in (Air log: OAuth sign-in at 15:35).
 
+- 2026-12-30 Review fixes (GPT-6.3 Astra, Sonnet 5.5) applied: exclusive setups, all-cast "any", map-shuffle labels, schema 1 JSON. 28 tests pass. Yunie shear is now `declined_uncertain` (p = 4/21). polars removed.
+- 2026-12-30 R3 done: `maps/lotus.json` traced by code (14 rings, 5 labels). Rendered and checked.
+
 ## Waiting on the user
+- Confirm the Lotus site letters (A north near (7700, 6000), B centre near (6700, 200), C south near (6200, −4800)) against the in-game minimap.
 - Join the Cloud9 Discord.
 - R0: interpreter set and 15/15 tests passed in PyCharm (30 Dec 15:33, from PyCharm test history).
 - Task 0.4: send the clarification request on hosting aggregates, and record the answer here.
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next
-- R3 Lotus outline (needs a visual check) and R4 web scaffold in WebStorm (1 Jan). Run R4 onward in WebStorm or Air for real JetBrains evidence.
+- R4 web scaffold in WebStorm (1 Jan). Run R4 onward in WebStorm or Air for real JetBrains evidence.

@@ -4,9 +4,10 @@ from tellshift.casts import build_casts
 
 ROUNDS = [
     {"series_id": "1", "game_id": "g1", "round_no": 1, "started_at": "2026-01-01T00:00:00.000Z",
-     "freeze_end_at": "2026-01-01T00:00:45.000Z", "sides": {"A": "defender", "B": "attacker"}},
+     "freeze_end_at": "2026-01-01T00:00:45.000Z", "ended_at": "2026-01-01T00:01:50.000Z",
+     "sides": {"A": "defender", "B": "attacker"}},
     {"series_id": "1", "game_id": "g1", "round_no": 2, "started_at": "2026-01-01T00:02:00.000Z",
-     "freeze_end_at": "2026-01-01T00:02:45.000Z", "sides": {"A": "defender", "B": "attacker"}},
+     "freeze_end_at": "2026-01-01T00:02:45.000Z", "ended_at": None, "sides": {"A": "defender", "B": "attacker"}},
 ]
 ROSTER = {("g1", "p1"): ("A", "killjoy")}
 
@@ -29,7 +30,7 @@ def test_cast_outside_grid_gets_team_side_round_and_time_from_barrier(write_zst)
 
     assert (row["team_id"], row["agent"], row["side"], row["round_no"]) == ("A", "killjoy", "defender", 2)
     assert row["t_freeze_s"] == pytest.approx(-15.0)
-    assert (row["x"], row["in_grid"]) == (150, False)
+    assert row["x"] == 150
 
 
 def test_gap_exceeded_uses_nearer_frame(write_zst):
@@ -49,9 +50,10 @@ def test_yaw_is_in_degrees_and_wraps(write_zst):
     assert row["yaw"] == pytest.approx(-180.0)
 
 
-def test_non_placeable_and_frameless_casts_are_dropped(write_zst):
+def test_non_placeable_frameless_and_between_round_casts_are_dropped(write_zst):
     path = write_zst("sup.zst", [
         cast("2026-01-01T00:00:50.000Z", ability="dark-cover"),
+        cast("2026-01-01T00:01:55.000Z"),
         cast("2026-01-01T00:00:50.000Z", quality="missing_both", before=None, after=None, interp={}),
     ])
 

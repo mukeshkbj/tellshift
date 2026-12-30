@@ -16,19 +16,31 @@ def test_setup_is_frozen_on_earlier_maps_and_scored_on_every_map():
     casts = [cast("s1", r, 0) for r in (1, 2, 3)] + [cast("s2", r, 0) for r in (1, 2)] + [cast("s3", 1, 0), cast("s3", 2, 900)]
     p = played("s1", "vyse", range(1, 6)) | played("s2", "vyse", range(1, 6)) | played("s3", "vyse", range(1, 11))
 
-    [setup] = score_setups(MAPS, casts, p)
+    [setup] = score_setups(MAPS, casts, casts + [cast("s3", 3, 5000)], p)
 
     assert [(m["k"], m["n"]) for m in setup["strip"]] == [(3, 5), (2, 5), (1, 10)]
-    assert (setup["earlier"], setup["later"]) == ((5, 10), (1, 10))
-    assert setup["any_cast"] == {"earlier": (5, 10), "later": (2, 10)}
-    assert setup["label"] == "dropped"
+    assert setup["frozen"] == {"k": 5, "n": 10, "any": 5}
+    assert {k: setup["revealed"][k] for k in ("k", "n", "any", "maps", "label", "delta_pts")} == \
+        {"k": 1, "n": 10, "any": 3, "maps": 1, "label": "declined_uncertain", "delta_pts": -40}
+    assert [(r["map"], r["round"], r["hit"]) for r in setup["rounds"]][:4] == [(0, 1, True), (0, 2, True), (0, 3, True), (0, 4, False)]
+    assert setup["rounds"][11]["cast"]["x"] == 900
 
 
 def test_map_with_another_agent_is_not_eligible():
-    casts = [cast("s1", r, 0) for r in (1, 2, 3)]
+    casts = [cast("s1", r, 0) for r in range(1, 6)]
     p = played("s1", "vyse", range(1, 6)) | played("s3", "chamber", range(1, 11))
 
-    [setup] = score_setups(MAPS, casts, p)
+    [setup] = score_setups(MAPS, casts, casts, p)
 
-    assert setup["strip"][2] == {"series_id": "s3", "later": True, "k": 0, "n": 0, "eligible": False, "agent_played": "chamber"}
+    assert setup["strip"][2] == {"k": 0, "n": 0, "eligible": False, "agent_played": "chamber"}
     assert setup["strip"][1]["agent_played"] is None
+    assert setup["revealed"]["label"] == "no_later_data"
+
+
+def test_a_cast_counts_for_its_nearest_setup_only():
+    casts = [cast("s1", r, 0) for r in range(1, 6)] + [cast("s1", r, 300) for r in range(6, 11)] + [cast("s3", 1, 160)]
+    p = played("s1", "vyse", range(1, 11)) | played("s3", "vyse", range(1, 11))
+
+    setups = score_setups(MAPS, casts, casts, p)
+
+    assert sorted(s["strip"][2]["k"] for s in setups) == [0, 1]

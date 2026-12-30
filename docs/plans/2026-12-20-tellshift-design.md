@@ -20,8 +20,10 @@ This section overrides the later sections where they conflict. Claude Sonnet 5.5
 
 | Preset | Frozen setup | Earlier | Later | Any shear cast, earlier → later | Label |
 |---|---|---|---|---|---|
-| Cloud9 GC, yunie, Vyse shear | 2972904 R19 | 14/47 (5 maps) | 2/24 (2 maps) | 39/47 → 22/24 | `dropped`: the setup moved, the ability stayed |
-| :3, Elab0rate, Vyse shear | 2934541 R10 | 16/24 (2 maps) | 6/12 (1 map) | not measured | `holds`, one later eligible map |
+| Cloud9 GC, yunie, Vyse shear | 2972904 R19 (B Site) | 14/47 (5 maps) | 2/24 (2 maps) | 40/47 → 22/24 | `declined_uncertain` (map-shuffle p = 4/21): the setup moved to A and C, the ability stayed |
+| :3, Elab0rate, Vyse shear | 2934541 R10 | 16/24 (2 maps) | 6/12 (1 map) | 24/24 → 12/12 | `holds`, one later eligible map |
+
+Revised on 2026-12-30 after review. The label rules are in the plan, task R2. The yunie headline is "observed decline, uncertain", not "dropped".
 
 On the second later map for :3 (2972904, against Cloud9 GC), Elab0rate played Chamber. The UI marks that map "not eligible: different agent".
 

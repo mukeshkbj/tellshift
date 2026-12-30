@@ -39,3 +39,10 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **What happened:** `trust.py` labels each setup with a one-sided Fisher test. `export.py` freezes setups on the earlier Lotus maps and scores them on every map. The data test now checks the exported JSON itself, so the demo numbers come from the same code the app reads.
 - **Decision:** the label `new` was dropped, because a setup defined on earlier maps is never absent there.
 - **Finding:** Elab0rate's razorvine setup goes from 10/24 to 0/12 (`dropped`), next to her shear setup that holds (16/24 to 6/12).
+
+### 2026-12-30: Two-model review of the export (R2 revision) and the Lotus outline (R3)
+- **Tools:** GPT-6.3 Astra and Claude Sonnet 5.5 reviewed commit 683d963 independently. Claude in T3 Code applied the fixes.
+- **What the reviews found:** "any cast" counted only setup casts. One cast could count for two setups (Elab0rate razorvine shared 4 casts). A Fisher test on rounds ignores that rounds within a map are not independent.
+- **Fix:** each cast counts for its nearest setup only. A map-level shuffle test repeats discovery for every choice of later maps. Yunie's shear setup now gives p = 4/21, so its label changed from `dropped` to `declined_uncertain`. GPT's corrected count, any shear 40/47 → 22/24, is now a data test.
+- **Human judgement:** the weaker label stays. The demo says "observed decline, uncertain" and shows that the shears moved to A and C on the later maps.
+- **Outline:** the Lotus outline is traced by code from 243,047 cast positions, and the site letters come from plant clusters. A rendered check showed walls and sites in the expected places.
