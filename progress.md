@@ -28,11 +28,17 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - 2026-12-30 Review fixes (GPT-6.3 Astra, Sonnet 5.5) applied: exclusive setups, all-cast "any", map-shuffle labels, schema 1 JSON. 28 tests pass. Yunie shear is now `declined_uncertain` (p = 4/21). polars removed.
 - 2026-12-30 R3 done: `maps/lotus.json` traced by code (14 rings, 5 labels). Rendered and checked.
 
+- 2026-12-30 Task 0.4 answered (relayed from the hub thread; Cloud9 Discord #hackathon-2026-general). The user asked at 15:46 whether a hosted public demo may show aggregate counts with series, round and time references. C9 staff (Julien C.) replied:
+  - about 17:4x: "You can include processed GRID data with your build. No difference in restrictions."
+  - 17:50: "You can include aggregate data. You are responsible for legal and policy compliance for your app's use of 3rd party IP and services. Read the Riot legal terms and developer policies."
+  - Raw data: keep it out of the repo; the script plus the public starter repo is enough.
+  - Caveat: Discord showed the reply targets as "could not be loaded", so the mapping of each reply to a question is not certain.
+  - Decision: host the static site with the two preset files and `maps/lotus.json`. Raw GRID data stays out of git. Check the Riot legal terms and developer policies before R9 (no Riot art, logos or music).
+
 ## Waiting on the user
 - Confirm the Lotus site letters (A north near (7700, 6000), B centre near (6700, 200), C south near (6200, −4800)) against the in-game minimap.
 - Join the Cloud9 Discord.
 - R0: interpreter set and 15/15 tests passed in PyCharm (30 Dec 15:33, from PyCharm test history).
-- Task 0.4: send the clarification request on hosting aggregates, and record the answer here.
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next

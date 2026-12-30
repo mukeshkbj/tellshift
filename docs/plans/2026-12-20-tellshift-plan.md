@@ -107,7 +107,8 @@
 - Playwright test: the export downloads a PNG.
 
 ### R9: Judge build
-- If hosting is allowed, deploy the static build with the two preset files. Otherwise, the README gives 3 commands: clone the data, `uv run python -m tellshift build`, `pnpm dev`.
+- Hosting is allowed with aggregates (organiser answer, 30 Dec; see `progress.md`). Deploy the static build with the two preset files and `maps/lotus.json`. Read the Riot legal terms and developer policies first.
+- The README also gives the local path: clone the data, `uv run python -m tellshift build`, `pnpm dev`.
 - Test the README on a fresh clone in a temporary folder.
 
 ### R10–R13: Test, write, record, submit
