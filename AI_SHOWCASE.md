@@ -27,3 +27,9 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **Goal:** confirm GPT-6.3 Astra's yunie Vyse shear result before using it in the demo. Grok 4.7 had said the result could not be reproduced.
 - **What happened:** `tests/test_real_data.py` re-derives it from raw data. The test finds the same anchor (series 2972904, round 19) and the same counts: 14/47 on the first 5 Lotus maps and 2/24 on the last 2.
 - **Human judgement:** the per-map counts (0/9, 4/11, 1/8, 7/12, 2/7) show that the earlier rate comes mostly from 2 maps. A single "fading" headline would mislead, so the UI shows a match strip.
+
+### 2026-12-30: First test run in PyCharm (first JetBrains tool evidence)
+- **Tool:** PyCharm 2026.3 (Pro, hackathon All Products Pack), interpreter `pipeline/.venv` (Python 3.14.7).
+- **What happened:** the developer ran "Python tests in tests" from PyCharm's test runner. PyCharm's saved test history (`testHistory`, run at 15:33 on 30 Dec 2026) records 15 total, 15 passed, duration 5983 ms. The run covered test_casts (4), test_read (1), test_real_data (2), test_rounds (3), test_setup_rounds (2) and test_setups (3).
+- **Note:** PyCharm also logged `ImportError: No module named pip` (exit code 4) when it tried to inspect packages, because uv environments do not include pip. The test run was not affected.
+- **Earlier entries:** the work logged above for 20–27 Dec was done with Claude in T3 Code, before the JetBrains tools were set up. From this point, tasks start in PyCharm, WebStorm or Air.

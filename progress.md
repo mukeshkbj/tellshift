@@ -24,7 +24,7 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 
 ## Waiting on the user
 - Task 0.1: sign in to PyCharm, WebStorm and Air with the JetBrains account. Enable Junie. Join the Cloud9 Discord.
-- R0: set the PyCharm interpreter to `pipeline/.venv/bin/python`, run the tests from PyCharm, and confirm the Air sign-in.
+- R0: interpreter set and 15/15 tests passed in PyCharm (30 Dec 15:33, from PyCharm test history). Still to do: confirm the Air sign-in.
 - Task 0.4: send the clarification request on hosting aggregates, and record the answer here.
 - Task 0.4: find one tester for 7 Jan.
 
