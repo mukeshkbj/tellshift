@@ -17,8 +17,10 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
   - Decision: one anchor method (2 m + 15°) for all placeables. See the design.
   - Schedule: about 3 days behind the plan (Phase 1b was due 27 Dec).
 
+- 2026-12-30 Both hackathon codes redeemed: All Products Pack and JetBrains AI Ultimate, each active until 28 Feb 2027. No payment method is on file, so neither should renew; cancel both before 28 Feb to be sure.
+
 ## Waiting on the user
-- Task 0.1: sign in to PyCharm, WebStorm and Air with the JetBrains account. Redeem the hackathon codes, or start the trial. Enable Junie. Join the Cloud9 Discord.
+- Task 0.1: sign in to PyCharm, WebStorm and Air with the JetBrains account. Enable Junie. Join the Cloud9 Discord.
 - Task 0.1: open the repo once in PyCharm, so that the `.idea/` folder exists for commit.
 - Task 0.4: send the clarification request on hosting aggregates, and record the answer here.
 - Task 0.4: find one tester for 7 Jan.
