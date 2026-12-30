@@ -18,7 +18,7 @@ def build_rounds(path: Path) -> list[dict]:
                 rounds[(env.session, game, n)] = {
                     "series_id": env.series_id, "session": env.session, "game_id": game, "round_no": n,
                     "map": g["map"]["name"], "patch": g["titleVersion"]["name"], "started_at": env.occurred_at,
-                    "freeze_end_at": None, "sides": {t["id"]: t["side"] for t in g["teams"]}, "winner_team_id": None,
+                    "freeze_end_at": None, "sides": {t["id"]: t["side"] for t in g["teams"]}, "winner_team_id": None, "bounds": g["map"].get("bounds"),
                 }
             case "round-ended-freezetime":
                 rounds[(env.session, game, _round_no(e["actor"]))]["freeze_end_at"] = env.occurred_at

@@ -27,3 +27,7 @@ def data_dir() -> Path:
 
     default = Path(__file__).resolve().parents[3] / "stl-hackathon-2026-grid-starter"
     return Path(os.environ.get("STL_DATA_DIR", default))
+
+
+def player_names(data_dir: Path) -> dict[str, str]:
+    return {r["player_id"]: r["player_name"] for r in _rows(data_dir, "meta/rosters.csv")}

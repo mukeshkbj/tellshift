@@ -43,7 +43,7 @@ def test_round_row_has_sides_freeze_end_and_winner(write_zst):
     assert row == {
         "series_id": "1", "session": 1, "game_id": "g1", "round_no": 1,
         "map": "lotus", "patch": "12.11", "started_at": "t1", "freeze_end_at": "t2",
-        "sides": {"A": "defender", "B": "attacker"}, "winner_team_id": "A",
+        "sides": {"A": "defender", "B": "attacker"}, "winner_team_id": "A", "bounds": None,
     }
 
 

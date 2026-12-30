@@ -52,7 +52,9 @@
 ### R1: Trust labels
 **Files:** `pipeline/tellshift/trust.py`, `pipeline/tests/test_trust.py`.
 - `label(earlier: tuple[int, int], later: tuple[int, int]) -> str` uses the rules in the design section "Statistics rules", with `scipy.stats.fisher_exact(..., alternative="greater")`.
-- Tests: `(14, 47), (2, 24)` gives `dropped`. `(16, 24), (6, 12)` gives `holds`. `(3, 8), (1, 5)` gives `too little data`. One case for `new` and one for `observed decline, uncertain`.
+- Tests: `(14, 47), (2, 24)` gives `dropped`. `(16, 24), (6, 12)` gives `holds`. `(3, 8), (1, 5)` gives `too little data`. One case for `observed decline, uncertain`.
+- Decision 2026-12-30: the label `new` is dropped. Setups are defined on the earlier maps, so a frozen setup is never absent there. A window with fewer than 10 eligible rounds gives `too little data`.
+- **Done 2026-12-30.**
 - Commit: `feat(pipeline): trust labels`.
 
 ### R2: Preset export
@@ -66,6 +68,7 @@
 - `python -m tellshift build` writes both files and prints the run time.
 - Unit test: a synthetic two-map input gives the expected strip and label. Data test: `out` for `yunie` contains the 14/47 → 2/24 setup.
 - Commit: `feat(pipeline): preset export`.
+- **Done 2026-12-30.** Build time 6.1 s for both presets. Yunie: 8 setups; Elab0rate: 4 setups, including a razorvine setup at 10/24 → 0/12 (`dropped`). Open: the UI shows only setups with at least 5 earlier rounds (R5).
 
 ### R3: Lotus outline
 **Files:** `maps/lotus.json` (committed, original work), local plot only in `out/`.

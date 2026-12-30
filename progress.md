@@ -22,11 +22,14 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - 2026-12-30 `.idea/` committed. Round 3 replan (Sonnet 5.5, GPT-6.3 Astra) written as design revision 3 and plan revision 3: Lotus only, frozen report, reveal, practice card, core build by 5 Jan.
 - 2026-12-30 GPT's two new stories verified as data tests (15 tests pass): yunie any shear 39/47 → 22/24; Elab0rate 16/24 → 6/12, `holds`.
 
+- 2026-12-30 R1 trust labels and R2 preset export done; 23 tests pass. `uv run python -m tellshift build` writes `out/lotus/{yunie,elab0rate}.json` in 6.1 s. Built in T3 Code (Junie and Air have no CLI to drive from there).
+- 2026-12-30 Air signed in (Air log: OAuth sign-in at 15:35).
+
 ## Waiting on the user
-- Task 0.1: sign in to PyCharm, WebStorm and Air with the JetBrains account. Enable Junie. Join the Cloud9 Discord.
-- R0: interpreter set and 15/15 tests passed in PyCharm (30 Dec 15:33, from PyCharm test history). Still to do: confirm the Air sign-in.
+- Join the Cloud9 Discord.
+- R0: interpreter set and 15/15 tests passed in PyCharm (30 Dec 15:33, from PyCharm test history).
 - Task 0.4: send the clarification request on hosting aggregates, and record the answer here.
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next
-- R1 trust labels and R2 preset export (31 Dec), started from PyCharm with Junie or from Air.
+- R3 Lotus outline (needs a visual check) and R4 web scaffold in WebStorm (1 Jan). Run R4 onward in WebStorm or Air for real JetBrains evidence.

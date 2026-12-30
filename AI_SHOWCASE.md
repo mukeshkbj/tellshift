@@ -33,3 +33,9 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **What happened:** the developer ran "Python tests in tests" from PyCharm's test runner. PyCharm's saved test history (`testHistory`, run at 15:33 on 30 Dec 2026) records 15 total, 15 passed, duration 5983 ms. The run covered test_casts (4), test_read (1), test_real_data (2), test_rounds (3), test_setup_rounds (2) and test_setups (3).
 - **Note:** PyCharm also logged `ImportError: No module named pip` (exit code 4) when it tried to inspect packages, because uv environments do not include pip. The test run was not affected.
 - **Earlier entries:** the work logged above for 20–27 Dec was done with Claude in T3 Code, before the JetBrains tools were set up. From this point, tasks start in PyCharm, WebStorm or Air.
+
+### 2026-12-30: Trust labels and preset export (R1, R2)
+- **Tool:** Claude in T3 Code. Junie and Air have no command-line tool, so this agent could not drive them. The tests were run with `uv run pytest`.
+- **What happened:** `trust.py` labels each setup with a one-sided Fisher test. `export.py` freezes setups on the earlier Lotus maps and scores them on every map. The data test now checks the exported JSON itself, so the demo numbers come from the same code the app reads.
+- **Decision:** the label `new` was dropped, because a setup defined on earlier maps is never absent there.
+- **Finding:** Elab0rate's razorvine setup goes from 10/24 to 0/12 (`dropped`), next to her shear setup that holds (16/24 to 6/12).
