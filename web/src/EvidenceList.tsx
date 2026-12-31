@@ -97,9 +97,18 @@ function EvidenceList({ preset, setup, revealed }: EvidenceListProps) {
 
   return (
     <section className="evidence-list" aria-labelledby="evidence-list-heading">
-      <h2 className="evidence-list-heading" id="evidence-list-heading">
-        Rounds
-      </h2>
+      <div className="evidence-list-header">
+        <h2 className="evidence-list-heading" id="evidence-list-heading">
+          Rounds
+        </h2>
+        <button
+          className="preset-button map-zoom-button evidence-copy-button"
+          type="button"
+          onClick={copyJumpList}
+        >
+          {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : 'Copy jump list'}
+        </button>
+      </div>
       <p className="evidence-legend" aria-label="● matched setup  ○ cast elsewhere  – no cast">
         <span className="evidence-marker is-matched" aria-hidden="true" />
         <span>matched setup</span>
@@ -129,13 +138,6 @@ function EvidenceList({ preset, setup, revealed }: EvidenceListProps) {
           )
         })}
       </div>
-      <button
-        className="preset-button map-zoom-button evidence-copy-button"
-        type="button"
-        onClick={copyJumpList}
-      >
-        {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : 'Copy jump list'}
-      </button>
     </section>
   )
 }

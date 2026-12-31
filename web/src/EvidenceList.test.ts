@@ -38,6 +38,9 @@ describe('EvidenceList', () => {
     )
 
     expect(hiddenMarkup).toContain('Rounds')
+    expect(hiddenMarkup).toMatch(
+      /<div class="evidence-list-header"><h2[^>]*>Rounds<\/h2><button[^>]*>Copy jump list<\/button><\/div>/,
+    )
     expect(hiddenMarkup).toContain('● matched setup')
     expect(hiddenMarkup).toContain('14 Mar · Amber Owls · 1/3')
     expect(hiddenMarkup).toContain('R6')
