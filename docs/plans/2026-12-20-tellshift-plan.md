@@ -86,7 +86,8 @@
 
 ### R4: Web scaffold (WebStorm)
 **Files:** `web/` (Vite React TS), `web/src/schema.ts`, `web/src/data.ts`.
-- In development, Vite serves `../out` as `/data`. Vitest test: a fixture JSON parses into the `Preset` type.
+- `web/src/data.ts` loads `out/lotus/*.json` with `import.meta.glob`, so the JSON is bundled into the static build. Vitest test: a made-up fixture JSON parses into the `Preset` type.
+- Built by the user in WebStorm with Junie, step by step: `docs/guides/r4-webstorm.md`.
 
 ### R5: Map view and setup list
 - Draw the outline and labels. World-to-screen uses `bounds`.
@@ -96,7 +97,7 @@
 ### R6: Match strip and reveal
 - The strip has one cell per map, k/n, in date order. Cells after the cutoff are hidden until the user presses "Reveal later maps".
 - After the reveal, the setup shows its label, both counts, the change in points, and the any-cast rate.
-- Playwright test: the reveal changes the yunie label text from hidden to `dropped`.
+- Playwright test: the reveal changes the yunie label text from hidden to "Observed decline, uncertain".
 
 ### R7: Evidence list and eligibility
 - Show the list of matched rounds and counterexamples. "Copy jump list" copies lines such as `2972913 · R7 · −0:15 before barriers`.
