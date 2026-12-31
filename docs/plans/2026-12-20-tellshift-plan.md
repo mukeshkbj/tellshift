@@ -88,6 +88,7 @@
 **Files:** `web/` (Vite React TS), `web/src/schema.ts`, `web/src/data.ts`.
 - `web/src/data.ts` loads `out/lotus/*.json` with `import.meta.glob`, so the JSON is bundled into the static build. Vitest test: a made-up fixture JSON parses into the `Preset` type.
 - Built by the user in WebStorm with Junie, step by step: `docs/guides/r4-webstorm.md`.
+- **Done 2026-12-31** (Junie, GPT-6.1 Terra). Step 5 (Air) skipped.
 
 ### R5: Map view and setup list
 - Draw the outline and labels. World-to-screen uses `bounds`.

@@ -35,6 +35,7 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
   - Caveat: Discord showed the reply targets as "could not be loaded", so the mapping of each reply to a question is not certain.
   - Decision: host the static site with the two preset files and `maps/lotus.json`. Raw GRID data stays out of git. Check the Riot legal terms and developer policies before R9 (no Riot art, logos or music).
 - 2026-12-31 R4 guide for WebStorm and Junie written (`docs/guides/r4-webstorm.md`). Yaw convention checked against movement direction (see plan, R5).
+- 2026-12-31 R4 done with Junie in WebStorm (4 commits, ee001a8 to ec8194f). `pnpm build` and `pnpm test` pass; the page lists both presets. Evidence screenshots in `~/Desktop/tellshift-evidence/` (outside the repo).
 
 ## Waiting on the user
 - Decide on the map outline risk: Riot's fan policy asks fans not to use Riot maps "in a game or app". Our outline is traced by code from player positions, with no Riot art. Options: keep it with both Riot notices (recommended, since every Category 1 entry shows a map), or ask the organisers in Discord first. Details in the plan, R9.
@@ -44,4 +45,4 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next
-- R4 web scaffold in WebStorm (1 Jan). Run R4 onward in WebStorm or Air for real JetBrains evidence.
+- R5 map view and setup list (2 Jan), with Junie in WebStorm. Run R4 onward in WebStorm or Air for real JetBrains evidence.

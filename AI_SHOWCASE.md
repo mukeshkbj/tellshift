@@ -46,3 +46,12 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **Fix:** each cast counts for its nearest setup only. A map-level shuffle test repeats discovery for every choice of later maps. Yunie's shear setup now gives p = 4/21, so its label changed from `dropped` to `declined_uncertain`. GPT's corrected count, any shear 40/47 → 22/24, is now a data test.
 - **Human judgement:** the weaker label stays. The demo says "observed decline, uncertain" and shows that the shears moved to A and C on the later maps.
 - **Outline:** the Lotus outline is traced by code from 243,047 cast positions, and the site letters come from plant clusters. A rendered check showed walls and sites in the expected places.
+
+### 2026-12-31: Web scaffold with Junie in WebStorm (R4)
+- **Tool:** Junie in WebStorm 2026.3 (model GPT-6.1 Terra, JetBrains AI Ultimate). The developer ran step 1. Claude in T3 Code pasted steps 2–4 into Junie through the macOS accessibility API, approved or declined Junie's shell commands, and reviewed each step before committing it. Prompts: `docs/guides/r4-webstorm.md`.
+- **What Junie built:** the Vite + React + TypeScript app, `schema.ts` (types read from the real preset and outline files), `data.ts` (presets bundled with `import.meta.glob`), and a Vitest test with an invented fixture.
+- **Corrections:**
+  - Junie's shell stayed in `web/`, so it wrote `schema.ts` and later `data.ts` to `web/web/src/`. Its summary still said `web/src/`. A follow-up prompt moved the file. Later prompts state that paths are relative to the repo root.
+  - In step 3 Junie added an unrequested `node:test` harness that started a Vite server and created symlinks. The reviewer declined Junie's command to run it, and Junie deleted the harness.
+  - Junie paused 7 minutes on a permission prompt for a read-only command. The reviewer approved it.
+- **Check:** `pnpm build` and `pnpm test` (2 passed). A headless Chrome screenshot shows ":3: 2 setups" and "Cloud9 GC: 4 setups". Commits ee001a8, d965406, 795fa20, ec8194f.
