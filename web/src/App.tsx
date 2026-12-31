@@ -2,10 +2,21 @@ import { useState } from 'react'
 import { presets } from './data'
 import type { Preset } from './schema'
 import MapView from './MapView'
+import SetupList, { sortSetups } from './SetupList'
+import SetupMark from './SetupMark'
 import './App.css'
+
+function firstSetupId(preset: Preset | null): string | null {
+  return preset ? sortSetups(preset.setups)[0]?.id ?? null : null
+}
 
 function App() {
   const [activePreset, setActivePreset] = useState<Preset | null>(() => presets[0] ?? null)
+  const [selectedSetupId, setSelectedSetupId] = useState<string | null>(() =>
+    firstSetupId(presets[0] ?? null),
+  )
+  const setups = activePreset ? sortSetups(activePreset.setups) : []
+  const selectedSetup = setups.find((setup) => setup.id === selectedSetupId) ?? null
 
   return (
     <div className="app-shell">
@@ -19,7 +30,11 @@ function App() {
                 type="button"
                 aria-pressed={activePreset === preset}
                 key={preset.id}
-                onClick={() => setActivePreset(preset)}
+                onClick={() => {
+                  if (activePreset === preset) return
+                  setActivePreset(preset)
+                  setSelectedSetupId(firstSetupId(preset))
+                }}
               >
                 {preset.team}
               </button>
@@ -33,9 +48,14 @@ function App() {
           {activePreset && (
             <>
               <h2>{activePreset.team}</h2>
-              <p>{activePreset.setups.length} setups</p>
+              <p>{setups.length} setups</p>
             </>
           )}
+          <SetupList
+            preset={activePreset}
+            selectedSetupId={selectedSetupId}
+            onSelect={setSelectedSetupId}
+          />
         </aside>
         <main className="app-main">
           {presets.length === 0 && (
@@ -43,7 +63,21 @@ function App() {
               No preset files found. Run: cd pipeline &amp;&amp; uv run python -m tellshift build
             </p>
           )}
-          <MapView />
+          <MapView>
+            {activePreset && selectedSetup && (
+              <SetupMark
+                setup={selectedSetup}
+                geometry={activePreset.geometry}
+                maps={activePreset.maps}
+              />
+            )}
+          </MapView>
+          {selectedSetup && (
+            <p className="map-caption">
+              Cast from here, aimed this way. The wedge is the matching rule: within 2 m and 15°.
+              Dots: earlier rounds that matched.
+            </p>
+          )}
         </main>
       </div>
 
