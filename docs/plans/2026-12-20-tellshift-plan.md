@@ -110,6 +110,10 @@
 
 ### R9: Judge build
 - Hosting is allowed with aggregates (organiser answer, 30 Dec; see `progress.md`). Deploy the static build with the two preset files and `maps/lotus.json`. Read the Riot legal terms and developer policies first.
+- Riot terms (read 2026-12-31 at riotgames.com/en/legal and developer.riotgames.com/policies.html):
+  - Show both notices in the site footer and the README: the "Legal Jibber Jabber" notice ("TellShift was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.") and the developer-policy notice ("TellShift isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."). Check the exact wording on the pages before shipping.
+  - Keep "VALORANT" and Riot marks out of the app name, domain and meta keywords. No Riot art, icons, logos or music. No ads, donations or paywall. No ranking that imitates an MMR or Elo system.
+  - Open risk: the legal page asks fans not to use Riot maps "in a game or app". Our outline is derived from player positions, not from Riot art. The user decides whether to accept this or ask the organisers.
 - The README also gives the local path: clone the data, `uv run python -m tellshift build`, `pnpm dev`.
 - Test the README on a fresh clone in a temporary folder.
 

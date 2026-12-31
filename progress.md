@@ -37,6 +37,7 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - 2026-12-31 R4 guide for WebStorm and Junie written (`docs/guides/r4-webstorm.md`). Yaw convention checked against movement direction (see plan, R5).
 
 ## Waiting on the user
+- Decide on the map outline risk: Riot's fan policy asks fans not to use Riot maps "in a game or app". Our outline is traced by code from player positions, with no Riot art. Options: keep it with both Riot notices (recommended, since every Category 1 entry shows a map), or ask the organisers in Discord first. Details in the plan, R9.
 - Confirm the Lotus site letters (A north near (7700, 6000), B centre near (6700, 200), C south near (6200, −4800)) against the in-game minimap.
 - Join the Cloud9 Discord.
 - R0: interpreter set and 15/15 tests passed in PyCharm (30 Dec 15:33, from PyCharm test history).
