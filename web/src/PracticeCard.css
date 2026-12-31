@@ -35,6 +35,12 @@
   gap: var(--s3);
 }
 
+.practice-card-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
 .practice-card-dialog-header h2 {
   margin: 0;
   font-size: 1.25rem;
@@ -112,7 +118,7 @@
 
 .practice-card-map {
   width: 952px;
-  height: 560px;
+  height: 700px;
   flex: none;
   overflow: hidden;
   background: var(--ground);
@@ -120,8 +126,8 @@
 
 .practice-card-map .map-view {
   width: 952px;
-  height: 560px;
-  min-height: 560px;
+  height: 700px;
+  min-height: 700px;
 }
 
 .practice-card-counts {
@@ -150,10 +156,22 @@
 .practice-card-rounds {
   margin: 0;
   color: var(--ink-2);
+}
+
+.practice-card-rounds-label {
+  display: block;
+  color: var(--ink-3);
+  font-size: 20px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.practice-card-rounds-list {
+  display: flex;
+  flex-direction: column;
   font-size: 24px;
   line-height: 1.2;
   overflow-wrap: anywhere;
-  white-space: pre-line;
 }
 
 .practice-card-footer {
@@ -163,7 +181,6 @@
 }
 
 .practice-card-download {
-  align-self: flex-end;
   min-height: 40px;
   border: 1px solid var(--rule);
   background: var(--panel);

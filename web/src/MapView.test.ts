@@ -43,7 +43,7 @@ describe('viewBoxFor', () => {
 })
 
 describe('MapView', () => {
-  it('draws the padded outline and labels before overlay children', () => {
+  it('draws haloed outline labels after overlay children', () => {
     const markup = renderToStaticMarkup(
       createElement(MapView, null, createElement('circle', { 'data-overlay': 'marker' })),
     )
@@ -58,7 +58,8 @@ describe('MapView', () => {
     expect(markup).toContain('M -1000 6050 L 1500 6050 L 1500 -4950 L -1000 -4950 Z')
     expect(markup).toContain('font-size="260" letter-spacing="20" text-anchor="middle"')
     expect(markup).toContain('A SITE')
-    expect(markup.indexOf('A SITE')).toBeLessThan(markup.indexOf('data-overlay="marker"'))
+    expect(markup).toContain('stroke="var(--paper)" stroke-width="40" paint-order="stroke"')
+    expect(markup.indexOf('data-overlay="marker"')).toBeLessThan(markup.indexOf('A SITE'))
   })
 
   it('uses smaller labels when focused', () => {

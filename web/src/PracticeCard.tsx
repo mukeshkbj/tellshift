@@ -8,6 +8,14 @@ import './PracticeCard.css'
 
 const CARD_WIDTH = 1080
 const CARD_HEIGHT = 1350
+const PREVIEW_VERTICAL_GUTTER = 260
+
+export function previewScale(width: number, viewportHeight: number): number {
+  return Math.max(
+    0,
+    Math.min(1, width / CARD_WIDTH, (viewportHeight - PREVIEW_VERTICAL_GUTTER) / CARD_HEIGHT),
+  )
+}
 
 interface PracticeCardArtworkProps {
   preset: Preset
@@ -59,10 +67,16 @@ export function PracticeCardArtwork({
       <p className={`practice-card-instruction${instruction.trim() ? '' : ' is-placeholder'}`}>
         {instruction.trim() || 'Write an instruction above'}
       </p>
-      <p className="practice-card-rounds">
-        <span>Rounds: </span>
-        {rounds.join('\n')}
-      </p>
+      <div className="practice-card-rounds">
+        <span className="practice-card-rounds-label">Rounds</span>
+        <div className="practice-card-rounds-list">
+          {rounds.map((round, index) => (
+            <span className="practice-card-rounds-reference" key={`${index}-${round}`}>
+              {round}
+            </span>
+          ))}
+        </div>
+      </div>
       <footer className="practice-card-footer">
         TellShift · GRID data, Game Changers NA 2026 · Not endorsed by Riot Games
       </footer>
@@ -89,17 +103,20 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
     const preview = previewRef.current
     if (!dialogOpen || !preview) return
 
-    const updateScale = () => setScale(Math.min(1, preview.clientWidth / CARD_WIDTH))
+    const updateScale = () => setScale(previewScale(preview.clientWidth, window.innerHeight))
     updateScale()
+    window.addEventListener('resize', updateScale)
 
     if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', updateScale)
       return () => window.removeEventListener('resize', updateScale)
     }
 
     const observer = new ResizeObserver(updateScale)
     observer.observe(preview)
-    return () => observer.disconnect()
+    return () => {
+      window.removeEventListener('resize', updateScale)
+      observer.disconnect()
+    }
   }, [dialogOpen])
 
   function openDialog() {
@@ -145,13 +162,18 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
           <div className="practice-card-dialog-content">
             <header className="practice-card-dialog-header">
               <h2 id="practice-card-dialog-title">Practice card</h2>
-              <button
-                className="preset-button map-zoom-button"
-                type="button"
-                onClick={() => dialogRef.current?.close()}
-              >
-                Close
-              </button>
+              <div className="practice-card-dialog-actions">
+                <button className="reveal-button practice-card-download" type="button" onClick={downloadCard}>
+                  {downloadFailed ? 'Download failed' : 'Download PNG'}
+                </button>
+                <button
+                  className="preset-button map-zoom-button"
+                  type="button"
+                  onClick={() => dialogRef.current?.close()}
+                >
+                  Close
+                </button>
+              </div>
             </header>
             <label className="practice-card-instruction-label" htmlFor="practice-card-instruction">
               Instruction
@@ -179,9 +201,6 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
                 </div>
               </div>
             </div>
-            <button className="reveal-button practice-card-download" type="button" onClick={downloadCard}>
-              {downloadFailed ? 'Download failed' : 'Download PNG'}
-            </button>
           </div>
         )}
       </dialog>

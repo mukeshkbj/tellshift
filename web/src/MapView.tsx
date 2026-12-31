@@ -65,6 +65,7 @@ function MapView({
         stroke="var(--rule)"
         strokeWidth={18}
       />
+      {children}
       {outline.labels.map((label, index) => {
         const point = toSvg(label, bounds)
         return (
@@ -73,6 +74,9 @@ function MapView({
             x={point.x}
             y={point.y}
             fill="var(--ink-3)"
+            stroke="var(--paper)"
+            strokeWidth={40}
+            paintOrder="stroke"
             fontSize={focus ? 140 : 260}
             letterSpacing={20}
             textAnchor="middle"
@@ -81,7 +85,6 @@ function MapView({
           </text>
         )
       })}
-      {children}
     </svg>
   )
 }

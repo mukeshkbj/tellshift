@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import fixture from './fixtures/preset.json'
-import { PracticeCardArtwork } from './PracticeCard'
+import { PracticeCardArtwork, previewScale } from './PracticeCard'
 import type { Preset } from './schema'
 
 const preset = fixture as Preset
@@ -23,8 +23,16 @@ describe('PracticeCardArtwork', () => {
     expect(markup).toContain('Later 2/3')
     expect(markup).toContain('holds')
     expect(markup).toContain('Write an instruction above')
+    expect(markup).toContain('class="practice-card-rounds-label">Rounds</span>')
+    expect(markup).toContain('class="practice-card-rounds-reference"')
     expect(markup).toContain(
       'TellShift · GRID data, Game Changers NA 2026 · Not endorsed by Riot Games',
     )
+  })
+
+  it('scales the preview to fit both available width and height', () => {
+    expect(previewScale(900, 900)).toBeCloseTo(640 / 1350)
+    expect(previewScale(540, 1200)).toBe(0.5)
+    expect(previewScale(900, 200)).toBe(0)
   })
 })
