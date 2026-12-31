@@ -37,9 +37,10 @@ interface SetupMarkProps {
   setup: Setup
   geometry: Geometry
   maps: MapPlayed[]
+  revealed: boolean
 }
 
-function SetupMark({ setup, geometry, maps }: SetupMarkProps) {
+function SetupMark({ setup, geometry, maps, revealed }: SetupMarkProps) {
   const anchor = toSvg(setup.anchor, outline.bounds)
   const [wedgeStart, wedgeEnd] = wedgeEndpoints(
     setup.anchor,
@@ -67,6 +68,22 @@ function SetupMark({ setup, geometry, maps }: SetupMarkProps) {
           />
         )
       })}
+      {revealed &&
+        setup.rounds.map((round) => {
+          if (!round.cast || maps[round.map]?.later !== true) return null
+          const cast = toSvg(round.cast, outline.bounds)
+          return (
+            <circle
+              key={`${round.map}-${round.round}`}
+              cx={cast.x}
+              cy={cast.y}
+              r={55}
+              fill="none"
+              strokeWidth={16}
+              stroke={round.hit ? 'var(--accent)' : 'var(--ink)'}
+            />
+          )
+        })}
       <circle
         cx={anchor.x}
         cy={anchor.y}

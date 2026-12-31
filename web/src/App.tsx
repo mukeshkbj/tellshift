@@ -92,13 +92,15 @@ function App() {
                 setup={selectedSetup}
                 geometry={activePreset.geometry}
                 maps={activePreset.maps}
+                revealed={revealed}
               />
             )}
           </MapView>
           {selectedSetup && (
             <p className="map-caption">
-              Cast from here, aimed this way. The wedge is the matching rule: within 2 m and 15°.
-              Dots: earlier rounds that matched.
+              {revealed
+                ? 'Cast from here, aimed this way. The wedge is the matching rule: within 2 m and 15°. Filled dots: earlier matches. Rings: later casts of this ability (amber = matched, white = elsewhere).'
+                : 'Cast from here, aimed this way. The wedge is the matching rule: within 2 m and 15°. Dots: earlier rounds that matched.'}
             </p>
           )}
         </main>
