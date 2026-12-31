@@ -62,3 +62,10 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **Review loop:** the step 3 screenshot showed the match zone was a few pixels wide at whole-map scale. A new step 4 added zoom to the selected setup. The step 4 screenshots showed the header cut off on phones and the zoom toggle reading as a label. Step 5 fixed both.
 - **Air:** in step 5 Junie called the JetBrains Air IDE tool to open the app in WebStorm's built-in browser and check it. The reviewer approved two calls and declined the later repeats.
 - **Tooling finding:** headless Chrome on macOS renders at least 500 px wide, so a `--window-size=390` screenshot is a cropped 500 px page. Phone screenshots now load the app in a 390 px iframe.
+
+### 2026-12-31: Match strip and reveal with Junie in WebStorm (R6)
+- **Tool:** Junie in WebStorm (GPT-6.1 Terra), driven from T3 Code with prompts in `docs/guides/r6-webstorm.md`. Each step was checked with agent-browser screenshots before and after clicking "Reveal later maps", at 1440 and 390 px.
+- **What Junie built:** the match strip (one cell per map, cutoff divider, hidden later cells, "Played Chamber" for ineligible maps), the reveal result (label, k/n change in points, any-cast rate), later casts drawn as rings, and marks that scale up on the whole map.
+- **Review loop:** screenshots showed the zoomed map hid the later casts, the cutoff label broke the cell alignment, the active preset looked inactive, and the marks were too small at whole-map scale. Steps 3 and 4 fixed each one.
+- **Repeated corrections encoded:** Junie wrote into `web/web/` three times and twice added tests that mocked React's `useState`. Both tests were removed, and `.junie/guidelines.md` now forbids both.
+- **Result:** the two demo stories render from real data. Yunie: "Observed decline, uncertain, 14/47 → 2/24 (−21 pts)", any shear 40/47 → 22/24, with the later shears at A and C. Elab0rate: "Holds, 16/24 → 6/12", the Chamber map marked "Played Chamber".

@@ -100,7 +100,8 @@
 ### R6: Match strip and reveal
 - The strip has one cell per map, k/n, in date order. Cells after the cutoff are hidden until the user presses "Reveal later maps".
 - After the reveal, the setup shows its label, both counts, the change in points, and the any-cast rate.
-- Playwright test: the reveal changes the yunie label text from hidden to "Observed decline, uncertain".
+- Test: Vitest render tests for hidden and revealed states (the plan's Playwright test was replaced; agent-browser screenshots cover the click).
+- **Done 2026-12-31** with Junie in WebStorm (`docs/guides/r6-webstorm.md`).
 
 ### R7: Evidence list and eligibility
 - Show the list of matched rounds and counterexamples. "Copy jump list" copies lines such as `2972913 · R7 · −0:15 before barriers`.
