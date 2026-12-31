@@ -53,8 +53,8 @@
 }
 
 .preset-button.is-active {
-  background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 @media (hover: hover) {
@@ -141,6 +141,140 @@
   flex-direction: column;
   min-width: 0;
   padding: var(--s5);
+}
+
+.setup-detail {
+  margin-block-end: var(--s4);
+}
+
+.setup-detail-heading {
+  margin: 0 0 var(--s2);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.match-strip {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;
+  padding-block-end: var(--s2);
+}
+
+.match-strip-entry {
+  flex: none;
+  width: 132px;
+}
+
+.match-strip-entry.is-cutoff {
+  padding-inline-start: var(--s2);
+  border-inline-start: 1px solid var(--ink-3);
+}
+
+.match-strip-cutoff-label {
+  display: block;
+  margin: 0 0 var(--s1);
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.match-strip-cell,
+.match-strip-hidden {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s2);
+}
+
+.match-strip-date {
+  color: var(--ink-2);
+}
+
+.match-strip-opponent {
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match-strip-count {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.match-strip-bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.match-strip-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.match-strip-ineligible {
+  color: var(--ink-3);
+}
+
+.match-strip-hidden {
+  min-height: 76px;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--rule);
+  color: var(--ink-3);
+}
+
+.setup-detail-frozen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  margin-block-start: var(--s2);
+}
+
+.setup-detail-frozen p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.reveal-button {
+  min-height: 40px;
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.setup-detail-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+  margin-block-start: var(--s2);
+}
+
+.setup-detail-label {
+  padding: 2px var(--s2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.setup-detail-counts,
+.setup-detail-any {
+  margin: 0;
+}
+
+.setup-detail-any {
+  color: var(--ink-2);
 }
 
 .empty-state {

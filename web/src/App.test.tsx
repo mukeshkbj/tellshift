@@ -107,6 +107,10 @@ describe('App shell', () => {
     expect(markup).toContain('class="setup-row is-selected" type="button" aria-pressed="true"')
     expect(markup).toContain('High Player · Omen Dark cover')
     expect(markup).toContain('7/10 earlier rounds · near A Site')
+    expect(markup).toContain('Reveal later maps')
+    expect(markup.indexOf('class="setup-detail-heading"')).toBeLessThan(
+      markup.indexOf('class="map-toolbar"'),
+    )
     expect(markup.indexOf('High Player · Omen Dark cover')).toBeLessThan(
       markup.indexOf('Low Player · Omen Dark cover'),
     )

@@ -25,7 +25,8 @@
       "ability": "Nebula",
       "anchor": { "x": 418, "y": 276, "z": 9, "yaw": 142, "map": 0, "round": 6 },
       "strip": [
-        { "k": 1, "n": 3, "eligible": true, "agent_played": "Astra" }
+        { "k": 1, "n": 3, "eligible": true, "agent_played": "Astra" },
+        { "k": 0, "n": 4, "eligible": false, "agent_played": "Omen" }
       ],
       "frozen": { "k": 1, "n": 3, "any": 2 },
       "revealed": {

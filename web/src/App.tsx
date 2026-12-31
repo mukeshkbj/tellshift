@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { presets } from './data'
 import type { Preset } from './schema'
 import MapView from './MapView'
+import SetupDetail from './SetupDetail'
 import SetupList, { sortSetups } from './SetupList'
 import SetupMark from './SetupMark'
 import './App.css'
@@ -16,6 +17,7 @@ function App() {
     firstSetupId(presets[0] ?? null),
   )
   const [zoomed, setZoomed] = useState(true)
+  const [revealed, setRevealed] = useState(false)
   const setups = activePreset ? sortSetups(activePreset.setups) : []
   const selectedSetup = setups.find((setup) => setup.id === selectedSetupId) ?? null
 
@@ -35,6 +37,7 @@ function App() {
                   if (activePreset === preset) return
                   setActivePreset(preset)
                   setSelectedSetupId(firstSetupId(preset))
+                  setRevealed(false)
                 }}
               >
                 {preset.team}
@@ -63,6 +66,14 @@ function App() {
             <p className="empty-state">
               No preset files found. Run: cd pipeline &amp;&amp; uv run python -m tellshift build
             </p>
+          )}
+          {activePreset && selectedSetup && (
+            <SetupDetail
+              preset={activePreset}
+              setup={selectedSetup}
+              revealed={revealed}
+              onReveal={() => setRevealed(true)}
+            />
           )}
           <div className="map-toolbar">
             <button
