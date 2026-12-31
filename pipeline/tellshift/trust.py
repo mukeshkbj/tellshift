@@ -17,5 +17,5 @@ def label(earlier: tuple[int, int], later: tuple[int, int], *, earlier_maps_hit:
     if decline >= MIN_DECLINE_PTS and later_maps >= 2 and shuffle_p is not None and shuffle_p <= MAX_SHUFFLE_P:
         return "dropped"
     if k1 >= HOLD_EARLIER_HITS and earlier_maps_hit >= 2 and k2 >= HOLD_LATER_HITS and k2 / n2 >= HOLD_RATIO * k1 / n1:
-        return "holds"
+        return "holds" if later_maps >= 2 else "one_map"
     return "declined_uncertain" if decline >= MIN_DECLINE_PTS else "inconclusive"

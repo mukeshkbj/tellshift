@@ -44,3 +44,13 @@ def test_a_cast_counts_for_its_nearest_setup_only():
     setups = score_setups(MAPS, casts, casts, p)
 
     assert sorted(s["strip"][2]["k"] for s in setups) == [0, 1]
+
+
+def test_equal_coverage_is_stable_under_reordering():
+    casts = [cast("s1", r, r * 10) for r in range(1, 6)] + [cast("s3", 1, 240)]
+    p = played("s1", "vyse", range(1, 11)) | played("s3", "vyse", range(1, 11))
+    [a] = score_setups(MAPS, casts, casts, p)
+    [b] = score_setups(MAPS, casts[::-1], casts[::-1], p)
+    assert a == b
+    assert a["anchor"]["x"] == 30
+    assert a["revealed"]["later_range"] == [0, 1]
