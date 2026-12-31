@@ -1,6 +1,13 @@
 .map-view {
   display: block;
   width: 100%;
-  height: calc(100dvh - 120px);
-  max-height: calc(100dvh - 180px);
+  height: 100%;
+  min-height: 320px;
+}
+
+@media (max-width: 799px) {
+  .map-view {
+    height: 70dvh;
+    min-height: 70dvh;
+  }
 }

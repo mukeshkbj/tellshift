@@ -72,7 +72,10 @@ function App() {
               preset={activePreset}
               setup={selectedSetup}
               revealed={revealed}
-              onReveal={() => setRevealed(true)}
+              onReveal={() => {
+                setRevealed(true)
+                setZoomed(false)
+              }}
             />
           )}
           <div className="map-toolbar">
@@ -86,16 +89,18 @@ function App() {
               {zoomed ? 'Whole map' : 'Zoom to setup'}
             </button>
           </div>
-          <MapView focus={zoomed ? selectedSetup?.anchor ?? null : null}>
-            {activePreset && selectedSetup && (
-              <SetupMark
-                setup={selectedSetup}
-                geometry={activePreset.geometry}
-                maps={activePreset.maps}
-                revealed={revealed}
-              />
-            )}
-          </MapView>
+          <div className="map-wrapper">
+            <MapView focus={zoomed ? selectedSetup?.anchor ?? null : null}>
+              {activePreset && selectedSetup && (
+                <SetupMark
+                  setup={selectedSetup}
+                  geometry={activePreset.geometry}
+                  maps={activePreset.maps}
+                  revealed={revealed}
+                />
+              )}
+            </MapView>
+          </div>
           {selectedSetup && (
             <p className="map-caption">
               {revealed
