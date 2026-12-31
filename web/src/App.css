@@ -83,6 +83,8 @@
 }
 
 .app-main {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: var(--s5);
 }

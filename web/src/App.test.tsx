@@ -4,9 +4,16 @@ import { renderToStaticMarkup } from 'react-dom/server'
 
 const appData = vi.hoisted(() => ({
   presets: [] as Array<{ id: string; team: string; setups: unknown[] }>,
+  outline: {
+    map: 'lotus',
+    bounds: { min: { x: 0, y: 0 }, max: { x: 100, y: 100 } },
+    rings: [[[0, 0], [100, 0], [100, 100], [0, 100]]],
+    labels: [],
+    source: 'synthetic',
+  },
 }))
 
-vi.mock('./data', () => ({ presets: appData.presets }))
+vi.mock('./data', () => ({ presets: appData.presets, outline: appData.outline }))
 
 import App from './App'
 
@@ -32,6 +39,7 @@ describe('App shell', () => {
     expect(markup).toMatch(/aria-pressed="false"[^>]*>Amber Owls<\/button>/)
     expect(markup).toContain('<aside')
     expect(markup).toContain('<main')
+    expect(markup).toContain('aria-label="Lotus outline"')
   })
 
   it('shows the preset build instruction when no presets are available', () => {

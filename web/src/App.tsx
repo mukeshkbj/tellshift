@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { presets } from './data'
 import type { Preset } from './schema'
+import MapView from './MapView'
 import './App.css'
 
 function App() {
@@ -42,6 +43,7 @@ function App() {
               No preset files found. Run: cd pipeline &amp;&amp; uv run python -m tellshift build
             </p>
           )}
+          <MapView />
         </main>
       </div>
 

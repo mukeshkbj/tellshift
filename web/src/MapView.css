@@ -1,0 +1,6 @@
+.map-view {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - 120px);
+  max-height: calc(100dvh - 120px);
+}
