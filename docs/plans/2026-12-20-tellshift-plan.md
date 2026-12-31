@@ -109,7 +109,8 @@
 
 ### R8: Practice card
 - Pin one setup and write the instruction. Export a 1080×1350 PNG with html-to-image. The card holds the map crop, k/n before and after, the label and 3 round references.
-- Playwright test: the export downloads a PNG.
+- Test: Vitest render test for the card; the PNG download was checked with agent-browser (1080×1350).
+- **R7 and R8 done 2026-12-31** with Junie in WebStorm (`docs/guides/r7-r8-webstorm.md`).
 
 ### R9: Judge build
 - Hosting is allowed with aggregates (organiser answer, 30 Dec; see `progress.md`). Deploy the static build with the two preset files and `maps/lotus.json`. Read the Riot legal terms and developer policies first.

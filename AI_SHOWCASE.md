@@ -69,3 +69,10 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **Review loop:** screenshots showed the zoomed map hid the later casts, the cutoff label broke the cell alignment, the active preset looked inactive, and the marks were too small at whole-map scale. Steps 3 and 4 fixed each one.
 - **Repeated corrections encoded:** Junie wrote into `web/web/` three times and twice added tests that mocked React's `useState`. Both tests were removed, and `.junie/guidelines.md` now forbids both.
 - **Result:** the two demo stories render from real data. Yunie: "Observed decline, uncertain, 14/47 → 2/24 (−21 pts)", any shear 40/47 → 22/24, with the later shears at A and C. Elab0rate: "Holds, 16/24 → 6/12", the Chamber map marked "Played Chamber".
+
+### 2026-12-31: Evidence list and practice card with Junie in WebStorm (R7, R8)
+- **Tool:** Junie in WebStorm (GPT-6.1 Terra), prompts in `docs/guides/r7-r8-webstorm.md`. Review used agent-browser: click through the reveal, fill the instruction, download the PNG, and inspect the 1080×1350 file itself.
+- **What Junie built:** the round-by-round evidence list with "Copy jump list" (series · round · timing), and a practice card dialog that exports a PNG with html-to-image.
+- **Review loop:** screenshots showed the evidence list cut off with its copy button hidden, the card preview running off the dialog, the anchor marker covering the "B SITE" label, and empty space on the card. Two polish steps fixed them.
+- **Guidelines worked:** after the `.junie/guidelines.md` update, Junie checked for `web/web/` itself, and no new test mocked React.
+- **Milestone:** R8 completes the minimum shippable version: frozen report, reveal, evidence, practice card.
