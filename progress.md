@@ -40,6 +40,7 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - 2026-12-31 R5 done with Junie in WebStorm (70132d9 to the step 5 commit): map, setup list, true-scale match zone, zoom. 11 web tests pass; checked at 1440 and 390 px.
 - 2026-12-31 R6 done with Junie (6a0165e to 6474ee2): match strip, reveal, later casts, readable marks. 19 web tests pass. Both demo stories checked by screenshot. R7's "Played Chamber" cell is also done.
 - 2026-12-31 R7 and R8 done with Junie (fa215e0 to the step 2b commit): evidence list, copy jump list, practice card PNG (1080×1350, checked by download). 24 web tests pass. **Minimum shippable version complete (plan target was 5 Jan).**
+- 2026-12-31 R9 hosted on MMHV via Tailscale Funnel. Public HTML, CSS and JS match the local build with Tailscale stopped on the client. Fresh clone using the existing GRID checkout reproduced the entire dist directory byte for byte. 28 pipeline and 24 web tests passed. Cloudflare backup pending Pages edit access.
 
 ## Waiting on the user
 - Join the Cloud9 Discord.
@@ -47,4 +48,4 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next
-- R9 judge build: static hosting, README on a fresh clone. Then R10 user test (7 Jan), R11 write-ups, R12 video, R13 submit. Run R4 onward in WebStorm or Air for real JetBrains evidence.
+- R10 user test (7 Jan), R11 write-ups, R12 video, R13 submit. Run R4 onward in WebStorm or Air for real JetBrains evidence.
