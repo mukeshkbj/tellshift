@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "fixture-preset-73",
+  "team": "Copper Kestrels",
+  "map": "lotus",
+  "bounds": {
+    "min": { "x": 12, "y": 24 },
+    "max": { "x": 812, "y": 924 }
+  },
+  "geometry": {
+    "radius_cm": 180,
+    "yaw_deg": 28
+  },
+  "cutoff_index": 1,
+  "maps": [
+    { "series_id": "scrim-73-a", "date": "2026-03-14", "opponent": "Amber Owls", "later": false },
+    { "series_id": "scrim-73-b", "date": "2026-04-02", "opponent": "Silver Comets", "later": true }
+  ],
+  "setups": [
+    {
+      "id": "setup-73",
+      "player": "Mira Vale",
+      "player_id": "player-804",
+      "agent": "Astra",
+      "ability": "Nebula",
+      "anchor": { "x": 418, "y": 276, "z": 9, "yaw": 142, "map": 0, "round": 6 },
+      "strip": [
+        { "k": 1, "n": 3, "eligible": true, "agent_played": "Astra" }
+      ],
+      "frozen": { "k": 1, "n": 3, "any": 2 },
+      "revealed": {
+        "k": 2,
+        "n": 3,
+        "any": 2,
+        "maps": 2,
+        "label": "holds",
+        "label_text": "holds",
+        "delta_pts": 0.18,
+        "shuffle_p": 0.27
+      },
+      "rounds": [
+        { "map": 0, "round": 6, "hit": true, "t": 4.2, "cast": { "x": 418, "y": 276, "z": 9, "yaw": 142 } },
+        { "map": 1, "round": 3, "hit": false, "t": null, "cast": null },
+        { "map": 1, "round": 8, "hit": true, "t": 7.6, "cast": { "x": 405, "y": 291, "z": 9, "yaw": 138 } }
+      ]
+    }
+  ]
+}
