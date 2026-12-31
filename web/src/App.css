@@ -78,6 +78,8 @@
 
 .app-aside {
   width: 340px;
+  min-height: 0;
+  overflow-y: auto;
   padding: var(--s5);
   border-right: 1px solid var(--rule);
   background: var(--panel);
@@ -131,6 +133,91 @@
 
 .setup-row-secondary {
   color: var(--ink-2);
+}
+
+.evidence-list {
+  margin-block-start: var(--s5);
+}
+
+.evidence-list-heading {
+  margin: 0 0 var(--s2);
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.evidence-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+  margin: 0 0 var(--s4);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.evidence-marker {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.evidence-marker.is-matched {
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.evidence-marker.is-elsewhere {
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+}
+
+.evidence-marker.is-no-cast {
+  width: 8px;
+  height: 1px;
+  background: var(--ink-3);
+}
+
+.evidence-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.evidence-group-heading {
+  margin: 0 0 var(--s1);
+  color: var(--ink-2);
+}
+
+.evidence-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence-round {
+  display: grid;
+  grid-template-columns: 10px auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.evidence-round-timing {
+  color: var(--ink-2);
+}
+
+.evidence-copy-button {
+  margin-block-start: var(--s4);
 }
 
 @media (hover: hover) {

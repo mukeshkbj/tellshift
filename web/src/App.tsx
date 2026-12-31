@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { presets } from './data'
 import type { Preset } from './schema'
 import MapView from './MapView'
+import EvidenceList from './EvidenceList'
 import SetupDetail from './SetupDetail'
 import SetupList, { sortSetups } from './SetupList'
 import SetupMark from './SetupMark'
@@ -60,6 +61,9 @@ function App() {
             selectedSetupId={selectedSetupId}
             onSelect={setSelectedSetupId}
           />
+          {activePreset && selectedSetup && (
+            <EvidenceList preset={activePreset} setup={selectedSetup} revealed={revealed} />
+          )}
         </aside>
         <main className="app-main">
           {presets.length === 0 && (
