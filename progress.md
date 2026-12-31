@@ -37,6 +37,7 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - 2026-12-31 R4 guide for WebStorm and Junie written (`docs/guides/r4-webstorm.md`). Yaw convention checked against movement direction (see plan, R5).
 - 2026-12-31 R4 done with Junie in WebStorm (4 commits, ee001a8 to ec8194f). `pnpm build` and `pnpm test` pass; the page lists both presets. Evidence screenshots in `~/Desktop/tellshift-evidence/` (outside the repo).
 - 2026-12-31 User decisions: the Lotus site letters (A top, B middle, C bottom, attackers on the left) are correct; keep the data-derived outline with both Riot notices.
+- 2026-12-31 R5 done with Junie in WebStorm (70132d9 to the step 5 commit): map, setup list, true-scale match zone, zoom. 11 web tests pass; checked at 1440 and 390 px.
 
 ## Waiting on the user
 - Join the Cloud9 Discord.
@@ -44,4 +45,4 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - Task 0.4: find one tester for 7 Jan.
 
 ## Next
-- R5 map view and setup list (2 Jan), with Junie in WebStorm. Run R4 onward in WebStorm or Air for real JetBrains evidence.
+- R6 match strip and reveal (3 Jan), with Junie in WebStorm. Run R4 onward in WebStorm or Air for real JetBrains evidence.

@@ -55,3 +55,10 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
   - In step 3 Junie added an unrequested `node:test` harness that started a Vite server and created symlinks. The reviewer declined Junie's command to run it, and Junie deleted the harness.
   - Junie paused 7 minutes on a permission prompt for a read-only command. The reviewer approved it.
 - **Check:** `pnpm build` and `pnpm test` (2 passed). A headless Chrome screenshot shows ":3: 2 setups" and "Cloud9 GC: 4 setups". Commits ee001a8, d965406, 795fa20, ec8194f.
+
+### 2026-12-31: Map view and setup list with Junie in WebStorm (R5)
+- **Tool:** Junie in WebStorm (GPT-6.1 Terra). Claude in T3 Code wrote the design direction and the step prompts (`docs/guides/r5-webstorm.md`), sent them to Junie, and reviewed each step with headless Chrome screenshots at 1440 and 390 px.
+- **What Junie built:** colour and spacing tokens, the layout shell with both Riot notices, the Lotus map from `maps/lotus.json`, the setup list, the true-scale match zone (2 m circle, ±15° aim wedge), and zoom to the selected setup. 11 Vitest tests.
+- **Review loop:** the step 3 screenshot showed the match zone was a few pixels wide at whole-map scale. A new step 4 added zoom to the selected setup. The step 4 screenshots showed the header cut off on phones and the zoom toggle reading as a label. Step 5 fixed both.
+- **Air:** in step 5 Junie called the JetBrains Air IDE tool to open the app in WebStorm's built-in browser and check it. The reviewer approved two calls and declined the later repeats.
+- **Tooling finding:** headless Chrome on macOS renders at least 500 px wide, so a `--window-size=390` screenshot is a cropped 500 px page. Phone screenshots now load the app in a 390 px iframe.

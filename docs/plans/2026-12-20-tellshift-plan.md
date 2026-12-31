@@ -95,6 +95,7 @@
 - The setup list is ranked by earlier k. The selected setup draws a cast-from marker and an aim arrow. It never claims a landing spot.
 - Yaw convention (checked 2026-12-31): `yaw` = atan2(view.y, view.x) in world coordinates, 0° along +x, positive toward +y. Evidence: on 2,037 moving casts in 3 series, 956 have yaw within ±15° of the velocity direction; with y mirrored the spread is flat. In SVG (y down), draw the arrow at angle −yaw after flipping y. The minimap orientation (y up or mirrored) still needs the user's check against the game.
 - Use the `design-engineering` skill. Check screenshots yourself.
+- **Done 2026-12-31** with Junie in WebStorm (`docs/guides/r5-webstorm.md`). Added zoom to the selected setup after the screenshot review.
 
 ### R6: Match strip and reveal
 - The strip has one cell per map, k/n, in date order. Cells after the cutoff are hidden until the user presses "Reveal later maps".
