@@ -34,6 +34,7 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
   - Raw data: keep it out of the repo; the script plus the public starter repo is enough.
   - Caveat: Discord showed the reply targets as "could not be loaded", so the mapping of each reply to a question is not certain.
   - Decision: host the static site with the two preset files and `maps/lotus.json`. Raw GRID data stays out of git. Check the Riot legal terms and developer policies before R9 (no Riot art, logos or music).
+- 2026-12-31 R4 guide for WebStorm and Junie written (`docs/guides/r4-webstorm.md`). Yaw convention checked against movement direction (see plan, R5).
 
 ## Waiting on the user
 - Confirm the Lotus site letters (A north near (7700, 6000), B centre near (6700, 200), C south near (6200, −4800)) against the in-game minimap.
