@@ -38,9 +38,10 @@ interface SetupMarkProps {
   geometry: Geometry
   maps: MapPlayed[]
   revealed: boolean
+  markScale: number
 }
 
-function SetupMark({ setup, geometry, maps, revealed }: SetupMarkProps) {
+function SetupMark({ setup, geometry, maps, revealed, markScale }: SetupMarkProps) {
   const anchor = toSvg(setup.anchor, outline.bounds)
   const [wedgeStart, wedgeEnd] = wedgeEndpoints(
     setup.anchor,
@@ -62,7 +63,7 @@ function SetupMark({ setup, geometry, maps, revealed }: SetupMarkProps) {
             data-match-round={round.round}
             cx={cast.x}
             cy={cast.y}
-            r={45}
+            r={45 * markScale}
             fill="var(--accent)"
             opacity={0.45}
           />
@@ -77,9 +78,9 @@ function SetupMark({ setup, geometry, maps, revealed }: SetupMarkProps) {
               key={`${round.map}-${round.round}`}
               cx={cast.x}
               cy={cast.y}
-              r={55}
+              r={55 * markScale}
               fill="none"
-              strokeWidth={16}
+              strokeWidth={16 * markScale}
               stroke={round.hit ? 'var(--accent)' : 'var(--ink)'}
             />
           )
@@ -90,8 +91,8 @@ function SetupMark({ setup, geometry, maps, revealed }: SetupMarkProps) {
         r={geometry.radius_cm}
         fill="none"
         stroke="var(--accent)"
-        strokeWidth={14}
-        strokeDasharray="40 30"
+        strokeWidth={14 * markScale}
+        strokeDasharray={`${40 * markScale} ${30 * markScale}`}
       />
       <path
         d={`M ${anchor.x} ${anchor.y} L ${wedgeStart.x} ${wedgeStart.y} A ${CAST_DISTANCE_CM} ${CAST_DISTANCE_CM} 0 0 0 ${wedgeEnd.x} ${wedgeEnd.y} Z`}
@@ -104,15 +105,15 @@ function SetupMark({ setup, geometry, maps, revealed }: SetupMarkProps) {
         x2={aimEnd.x}
         y2={aimEnd.y}
         stroke="var(--accent)"
-        strokeWidth={18}
+        strokeWidth={18 * markScale}
       />
       <circle
         cx={anchor.x}
         cy={anchor.y}
-        r={70}
+        r={70 * markScale}
         fill="var(--accent)"
         stroke="var(--paper)"
-        strokeWidth={20}
+        strokeWidth={20 * markScale}
       />
     </g>
   )

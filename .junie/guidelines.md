@@ -15,3 +15,9 @@
 ## Commands
 - Pipeline tests: `cd pipeline && uv run pytest -q`
 - Design and plan: `docs/plans/2026-12-20-tellshift-design.md`, `docs/plans/2026-12-20-tellshift-plan.md`
+
+## Web app (`web/`)
+- Paths in prompts are relative to the repo root. Your shell often starts in `web/`; check `pwd` before writing files, and never create `web/web/`.
+- Tests: Vitest with `renderToStaticMarkup` on components and the invented fixture `web/src/fixtures/preset.json`. Never mock React or its hooks (`vi.mock('react')`). Add a test only for the behaviour the prompt names.
+- Never copy values from `out/` into fixtures; that data is licensed.
+- Commands: `cd web && pnpm build && pnpm test`.

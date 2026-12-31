@@ -97,6 +97,7 @@ function App() {
                   geometry={activePreset.geometry}
                   maps={activePreset.maps}
                   revealed={revealed}
+                  markScale={zoomed ? 1 : 2.5}
                 />
               )}
             </MapView>

@@ -34,7 +34,7 @@ describe('viewBoxFor', () => {
   const bounds = { min: { x: -1200, y: -5500 }, max: { x: 1800, y: 6550 } }
 
   it('returns the padded whole-map viewBox without focus', () => {
-    expect(viewBoxFor(bounds, null)).toBe('-1500 -5800 3600 12650')
+    expect(viewBoxFor(bounds, null)).toBe('-2400 -5800 5400 12650')
   })
 
   it('returns a 4000 cm square centered on the reflected focus point', () => {
@@ -48,7 +48,7 @@ describe('MapView', () => {
       createElement(MapView, null, createElement('circle', { 'data-overlay': 'marker' })),
     )
 
-    expect(markup).toContain('viewBox="-1500 -5800 3600 12650"')
+    expect(markup).toContain('viewBox="-2400 -5800 5400 12650"')
     expect(markup).toContain('preserveAspectRatio="xMidYMid meet"')
     expect(markup).toContain('role="img" aria-label="Lotus outline"')
     expect(markup).toContain('fill-rule="evenodd"')

@@ -103,6 +103,8 @@ describe('App shell', () => {
     expect(markup).toContain('aria-label="Lotus outline"')
     expect(markup).toMatch(/aria-pressed="true"[^>]*>Whole map<\/button>/)
     expect(markup).toContain('viewBox="-1990 -1920 4000 4000"')
+    expect(markup).toContain('r="45"')
+    expect(markup).toContain('stroke-width="18"')
     expect(markup).toContain('font-size="140" letter-spacing="20" text-anchor="middle"')
     expect(markup).toContain('class="setup-row is-selected" type="button" aria-pressed="true"')
     expect(markup).toContain('High Player · Omen Dark cover')

@@ -51,6 +51,7 @@ describe('SetupMark', () => {
           geometry: preset.geometry,
           maps: preset.maps,
           revealed,
+          markScale: 1,
         }),
       )
 
@@ -65,5 +66,42 @@ describe('SetupMark', () => {
     expect(
       revealedMarkup.match(/<circle(?=[^>]*r="55")(?=[^>]*stroke="var\(--ink\)")[^>]*>/g) ?? [],
     ).toHaveLength(1)
+  })
+
+  it('scales visual marks while preserving world-distance geometry', () => {
+    const preset = fixture as Preset
+    const setup = preset.setups[0]
+    const renderMark = (markScale: number) =>
+      renderToStaticMarkup(
+        createElement(SetupMark, {
+          setup,
+          geometry: preset.geometry,
+          maps: preset.maps,
+          revealed: true,
+          markScale,
+        }),
+      )
+
+    const regularMarkup = renderMark(1)
+    const enlargedMarkup = renderMark(2.5)
+
+    expect(regularMarkup).toContain('r="45"')
+    expect(enlargedMarkup).toContain('r="112.5"')
+    expect(regularMarkup).toContain('r="55"')
+    expect(enlargedMarkup).toContain('r="137.5"')
+    expect(regularMarkup).toContain('stroke-width="16"')
+    expect(enlargedMarkup).toContain('stroke-width="40"')
+    expect(regularMarkup).toContain('r="180"')
+    expect(enlargedMarkup).toContain('r="180"')
+    expect(regularMarkup).toContain('A 900 900')
+    expect(enlargedMarkup).toContain('A 900 900')
+    expect(regularMarkup).toContain('stroke-width="14" stroke-dasharray="40 30"')
+    expect(enlargedMarkup).toContain('stroke-width="35" stroke-dasharray="100 75"')
+    expect(regularMarkup).toContain('stroke-width="18"')
+    expect(enlargedMarkup).toContain('stroke-width="45"')
+    expect(regularMarkup).toContain('r="70"')
+    expect(enlargedMarkup).toContain('r="175"')
+    expect(regularMarkup).toContain('stroke-width="20"')
+    expect(enlargedMarkup).toContain('stroke-width="50"')
   })
 })

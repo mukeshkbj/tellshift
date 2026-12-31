@@ -19,7 +19,7 @@ export function viewBoxFor(bounds: Bounds, focus: Coordinate | null): string {
 
   const width = bounds.max.x - bounds.min.x
   const height = bounds.max.y - bounds.min.y
-  return `${bounds.min.x - 300} ${bounds.min.y - 300} ${width + 600} ${height + 600}`
+  return `${bounds.min.x - 1200} ${bounds.min.y - 300} ${width + 2400} ${height + 600}`
 }
 
 interface MapViewProps {
