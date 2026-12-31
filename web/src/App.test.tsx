@@ -101,6 +101,9 @@ describe('App shell', () => {
     expect(markup).toContain('<aside')
     expect(markup).toContain('<main')
     expect(markup).toContain('aria-label="Lotus outline"')
+    expect(markup).toMatch(/aria-pressed="true"[^>]*>Whole map<\/button>/)
+    expect(markup).toContain('viewBox="-1990 -1920 4000 4000"')
+    expect(markup).toContain('font-size="140" letter-spacing="20" text-anchor="middle"')
     expect(markup).toContain('class="setup-row is-selected" type="button" aria-pressed="true"')
     expect(markup).toContain('High Player · Omen Dark cover')
     expect(markup).toContain('7/10 earlier rounds · near A Site')
@@ -119,6 +122,7 @@ describe('App shell', () => {
     expect(markup).toContain(
       'No preset files found. Run: cd pipeline &amp;&amp; uv run python -m tellshift build',
     )
+    expect(markup).toMatch(/disabled=""[^>]*>Whole map<\/button>/)
   })
 
   it('includes the two required Riot Games footer statements', () => {

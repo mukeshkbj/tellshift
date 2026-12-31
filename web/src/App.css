@@ -139,6 +139,12 @@
   color: var(--ink-2);
 }
 
+.map-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: var(--s2);
+}
+
 .map-caption {
   margin: var(--s2) 0 0;
   color: var(--ink-2);

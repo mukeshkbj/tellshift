@@ -19,7 +19,7 @@ const testOutline = vi.hoisted(() => ({
 
 vi.mock('./data', () => ({ outline: testOutline }))
 
-import MapView, { toSvg } from './MapView'
+import MapView, { toSvg, viewBoxFor } from './MapView'
 
 describe('toSvg', () => {
   const bounds = { min: { x: -1200, y: -5500 }, max: { x: 1800, y: 6550 } }
@@ -27,6 +27,18 @@ describe('toSvg', () => {
   it('reflects world y coordinates around the bounds midpoint', () => {
     expect(toSvg({ x: 100, y: 6550 }, bounds)).toEqual({ x: 100, y: -5500 })
     expect(toSvg({ x: 100, y: -5500 }, bounds)).toEqual({ x: 100, y: 6550 })
+  })
+})
+
+describe('viewBoxFor', () => {
+  const bounds = { min: { x: -1200, y: -5500 }, max: { x: 1800, y: 6550 } }
+
+  it('returns the padded whole-map viewBox without focus', () => {
+    expect(viewBoxFor(bounds, null)).toBe('-1500 -5800 3600 12650')
+  })
+
+  it('returns a 4000 cm square centered on the reflected focus point', () => {
+    expect(viewBoxFor(bounds, { x: 100, y: 200 })).toBe('-1900 -1150 4000 4000')
   })
 })
 
@@ -47,5 +59,14 @@ describe('MapView', () => {
     expect(markup).toContain('font-size="260" letter-spacing="20" text-anchor="middle"')
     expect(markup).toContain('A SITE')
     expect(markup.indexOf('A SITE')).toBeLessThan(markup.indexOf('data-overlay="marker"'))
+  })
+
+  it('uses smaller labels when focused', () => {
+    const markup = renderToStaticMarkup(
+      createElement(MapView, { focus: { x: 100, y: 200 } }),
+    )
+
+    expect(markup).toContain('viewBox="-1900 -1150 4000 4000"')
+    expect(markup).toContain('font-size="140" letter-spacing="20" text-anchor="middle"')
   })
 })

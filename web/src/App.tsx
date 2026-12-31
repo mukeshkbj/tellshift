@@ -15,6 +15,7 @@ function App() {
   const [selectedSetupId, setSelectedSetupId] = useState<string | null>(() =>
     firstSetupId(presets[0] ?? null),
   )
+  const [zoomed, setZoomed] = useState(true)
   const setups = activePreset ? sortSetups(activePreset.setups) : []
   const selectedSetup = setups.find((setup) => setup.id === selectedSetupId) ?? null
 
@@ -63,7 +64,18 @@ function App() {
               No preset files found. Run: cd pipeline &amp;&amp; uv run python -m tellshift build
             </p>
           )}
-          <MapView>
+          <div className="map-toolbar">
+            <button
+              className="preset-button map-zoom-button"
+              type="button"
+              aria-pressed={zoomed}
+              disabled={!selectedSetup}
+              onClick={() => setZoomed((current) => !current)}
+            >
+              {zoomed ? 'Whole map' : 'Zoom to setup'}
+            </button>
+          </div>
+          <MapView focus={zoomed ? selectedSetup?.anchor ?? null : null}>
             {activePreset && selectedSetup && (
               <SetupMark
                 setup={selectedSetup}

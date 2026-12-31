@@ -10,14 +10,25 @@ export function toSvg(point: Coordinate, bounds: Bounds): Coordinate {
   }
 }
 
-interface MapViewProps {
-  children?: ReactNode
-}
+export function viewBoxFor(bounds: Bounds, focus: Coordinate | null): string {
+  if (focus) {
+    const center = toSvg(focus, bounds)
+    const size = 4000
+    return `${center.x - size / 2} ${center.y - size / 2} ${size} ${size}`
+  }
 
-function MapView({ children }: MapViewProps) {
-  const { bounds } = outline
   const width = bounds.max.x - bounds.min.x
   const height = bounds.max.y - bounds.min.y
+  return `${bounds.min.x - 300} ${bounds.min.y - 300} ${width + 600} ${height + 600}`
+}
+
+interface MapViewProps {
+  children?: ReactNode
+  focus?: Coordinate | null
+}
+
+function MapView({ children, focus = null }: MapViewProps) {
+  const { bounds } = outline
   const path = outline.rings
     .map((ring) => {
       const [first, ...rest] = ring
@@ -37,7 +48,7 @@ function MapView({ children }: MapViewProps) {
   return (
     <svg
       className="map-view"
-      viewBox={`${bounds.min.x - 300} ${bounds.min.y - 300} ${width + 600} ${height + 600}`}
+      viewBox={viewBoxFor(bounds, focus)}
       preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="Lotus outline"
@@ -57,7 +68,7 @@ function MapView({ children }: MapViewProps) {
             x={point.x}
             y={point.y}
             fill="var(--ink-3)"
-            fontSize={260}
+            fontSize={focus ? 140 : 260}
             letterSpacing={20}
             textAnchor="middle"
           >
