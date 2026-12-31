@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react'
 import type { Preset, Setup } from './schema'
+import { coaching } from './coaching'
 import PracticeCard from './PracticeCard'
 
 interface SetupDetailProps {
@@ -26,6 +28,20 @@ function formatDelta(value: number): string {
 }
 
 function SetupDetail({ preset, setup, revealed, onReveal }: SetupDetailProps) {
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const node = strip.current
+    if (node) node.scrollLeft = revealed ? node.scrollWidth : 0
+  }, [preset.id, revealed])
+  const earlyHits = setup.strip
+    .filter((_, i) => !preset.maps[i]?.later)
+    .map((cell) => cell.k)
+    .sort((a, b) => b - a)
+  const result = setup.revealed
+  const advice = coaching(preset, setup)
+  const eligible = preset.maps.filter((m, i) => m.later && setup.strip[i]?.eligible)
+  const last = eligible.at(-1)
+  const excluded = preset.maps.filter((m) => m.later).length - eligible.length
   const mapsInDateOrder = preset.maps
     .map((map, index) => ({ map, index }))
     .sort(
@@ -39,7 +55,7 @@ function SetupDetail({ preset, setup, revealed, onReveal }: SetupDetailProps) {
       <h2 className="setup-detail-heading">
         {setup.player} · {capitalize(setup.agent)} {capitalize(setup.ability)}
       </h2>
-      <div className="match-strip" aria-label="Match history">
+      <div ref={strip} className="match-strip" aria-label="Match history">
         {mapsInDateOrder.map(({ map, index }) => {
           const hidden = !revealed && index >= preset.cutoff_index
           const stripCell = setup.strip[index]
@@ -85,7 +101,7 @@ function SetupDetail({ preset, setup, revealed, onReveal }: SetupDetailProps) {
       </div>
       {revealed ? (
         <>
-          <div className="setup-detail-result">
+          <div className="setup-detail-result" role="status">
             <span className="setup-detail-label">{setup.revealed.label_text}</span>
             {setup.revealed.n > 0 && (
               <>
@@ -102,24 +118,72 @@ function SetupDetail({ preset, setup, revealed, onReveal }: SetupDetailProps) {
               </>
             )}
           </div>
-          <div className="setup-detail-actions">
-            <PracticeCard preset={preset} setup={setup} revealed={revealed} />
+          <div className="coach-note">
+            <strong>{advice.priority}</strong> {advice.drill}
           </div>
+          <details className="confidence">
+            <summary>
+              Why this verdict? · {result.maps} eligible later {result.maps === 1 ? 'map' : 'maps'}
+              {last && ' · Last played ' + formatDate(last.date)}
+            </summary>
+            <p>
+              Only defense rounds on {setup.agent} count.{' '}
+              {excluded > 0 &&
+                `${excluded} later ${excluded === 1 ? 'map excluded' : 'maps excluded'} for another agent or absence. `}
+              The setup uses the last cast before barriers and the first in the next 20 seconds. Any
+              cast includes the whole round.
+            </p>
+            {result.label === 'sensitive' && result.later_range && (
+              <p>
+                Equally frequent earlier positions give {result.later_range.join('–')} matches in{' '}
+                {result.n} later rounds. The map shows the most compact earlier group.
+              </p>
+            )}
+            {result.label === 'one_map' && (
+              <p>This pattern repeated, but one map cannot establish persistence.</p>
+            )}
+            {result.shuffle_p !== null && result.delta_pts !== null && result.delta_pts < 0 && (
+              <p>
+                In {(result.shuffle_p * 100).toFixed(1)}% of map splits, a newly selected setup
+                declined at least this much. A clear drop requires at least 10 points, two later
+                maps and at most 10% of splits.
+              </p>
+            )}
+            {result.maps === 1 && <p>One eligible map is too few for a map shuffle.</p>}
+            {earlyHits.length > 2 && (
+              <p>
+                The two most frequent earlier maps account for {earlyHits[0] + earlyHits[1]} of{' '}
+                {setup.frozen.k} matches.
+              </p>
+            )}
+            {result.label === 'holds' && (
+              <p>
+                At least three later matches across a sample of two or more eligible maps, retaining
+                at least 60% of the earlier rate.
+              </p>
+            )}
+            <p>
+              Earlier setups were chosen for high frequency. The change describes this sample and
+              may overstate a decline.
+            </p>
+          </details>
         </>
       ) : (
         <div className="setup-detail-frozen">
           <p>
-            Frozen on the first {preset.cutoff_index} maps: {setup.frozen.k}/{setup.frozen.n} defense
-            rounds.
+            Frozen on the first {preset.cutoff_index} {preset.cutoff_index === 1 ? 'map' : 'maps'}:{' '}
+            {setup.frozen.k}/{setup.frozen.n} defense rounds.
           </p>
-          <div className="setup-detail-actions">
-            <button className="reveal-button" type="button" onClick={onReveal}>
-              Reveal later maps
-            </button>
-            <PracticeCard preset={preset} setup={setup} revealed={revealed} />
-          </div>
         </div>
       )}
+      <div className="setup-detail-actions">
+        {!revealed && (
+          <button className="reveal-button" type="button" onClick={onReveal}>
+            Reveal later maps
+          </button>
+        )}
+        <PracticeCard preset={preset} setup={setup} revealed={revealed} />
+      </div>
     </section>
   )
 }

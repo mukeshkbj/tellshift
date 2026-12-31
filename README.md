@@ -9,7 +9,7 @@ Which Lotus setup is still worth practising against? TellShift lets a VALORANT c
 1. Select **Cloud9 GC** and Yunie's Vyse Shear setup with 14 matches in 47 earlier rounds. Inspect the dots and aim wedge near B.
 2. Click **Reveal later maps**. Only 2 of 24 later rounds match the setup, but Yunie still used Shear somewhere in 22 of 24. Check the rings near A and C before deciding what to drill. The decline is uncertain.
 3. Switch to **:3** and reveal Elab0rate's 16/24 setup. It recurs in 6/12 eligible rounds on one later map. The Chamber map is excluded from the Vyse comparison.
-4. Use **Copy jump list** to locate examples in a VOD. Open **Practice card**, write one instruction and download the 1080 × 1350 PNG.
+4. Use **Copy jump list** to locate examples in a VOD. Open **Practice card**, edit the suggested drill after reveal and download the 1080 × 1350 PNG.
 
 The circle and wedge match cast origin within 2 m and aim within 15°. Landing positions are unknown. Counts describe these recorded rounds only. The two presets cover six setups on Lotus. Reveal hides later observations in the interface only, and the static bundle contains both periods.
 
@@ -39,7 +39,8 @@ Serve only `web/dist/` on a static host. Keep the starter data, generated preset
 
 ## Project notes
 
-- [Design and methodology](docs/plans/2026-12-20-tellshift-design.md)
+- [Current methodology and verdict rules](docs/methodology.md)
+- [Design history](docs/plans/2026-12-20-tellshift-design.md)
 - [JetBrains tooling and review notes](AI_SHOWCASE.md)
 - [MIT license for the code](LICENSE). The GRID data and third-party assets retain their own terms.
 

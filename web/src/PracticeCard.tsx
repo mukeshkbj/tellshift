@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type Ref } from 'react'
 import { toPng } from 'html-to-image'
-import { jumpList } from './EvidenceList'
+import { formatTiming } from './EvidenceList'
+import { cardRounds, coaching } from './coaching'
 import MapView from './MapView'
 import SetupMark from './SetupMark'
 import type { Preset, Setup } from './schema'
@@ -32,17 +33,19 @@ export function PracticeCardArtwork({
   instruction,
   cardRef,
 }: PracticeCardArtworkProps) {
-  const rounds = jumpList(preset, setup, revealed).split('\n').filter(Boolean).slice(0, 3)
+  const rounds = cardRounds(preset, setup, revealed)
+  const advice = coaching(preset, setup)
 
   return (
     <article className="practice-card-artwork" ref={cardRef}>
       <header className="practice-card-meta">
         <span>{preset.team}</span>
-        <span>Lotus · defense</span>
+        <span>Lotus · defense{revealed && ' · ' + advice.priority}</span>
       </header>
       <h2 className="practice-card-title">
-        {setup.player} · {setup.agent[0]?.toUpperCase()}{setup.agent.slice(1)}{' '}
-        {setup.ability[0]?.toUpperCase()}{setup.ability.slice(1)}
+        {setup.player} · {setup.agent[0]?.toUpperCase()}
+        {setup.agent.slice(1)} {setup.ability[0]?.toUpperCase()}
+        {setup.ability.slice(1)}
       </h2>
       <div className="practice-card-map">
         <MapView focus={setup.anchor} preserveAspectRatio="xMidYMid slice">
@@ -56,10 +59,16 @@ export function PracticeCardArtwork({
         </MapView>
       </div>
       <div className="practice-card-counts">
-        <span>Earlier {setup.frozen.k}/{setup.frozen.n}</span>
+        <span>
+          Earlier {setup.frozen.k}/{setup.frozen.n}
+        </span>
         {revealed && (
           <>
-            <span>Later {setup.revealed.k}/{setup.revealed.n}</span>
+            <span>
+              {setup.revealed.n
+                ? `Later ${setup.revealed.k}/${setup.revealed.n}`
+                : 'No eligible rounds'}
+            </span>
             <span>{setup.revealed.label_text}</span>
           </>
         )}
@@ -69,10 +78,13 @@ export function PracticeCardArtwork({
       </p>
       <div className="practice-card-rounds">
         <span className="practice-card-rounds-label">Rounds</span>
+        {revealed && setup.revealed.n > 0 && !setup.revealed.k && <span>No later matches</span>}
         <div className="practice-card-rounds-list">
-          {rounds.map((round, index) => (
-            <span className="practice-card-rounds-reference" key={`${index}-${round}`}>
-              {round}
+          {rounds.map((round) => (
+            <span className="practice-card-rounds-reference" key={`${round.map}-${round.round}`}>
+              {preset.maps[round.map].later ? 'Later' : 'Earlier'} ·{' '}
+              {preset.maps[round.map].opponent} · {preset.maps[round.map].series_id} · R
+              {round.round} · {formatTiming(round.t)}
             </span>
           ))}
         </div>
@@ -95,7 +107,22 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
   const previewRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [instruction, setInstruction] = useState('')
+  const [drafts, setDrafts] = useState<Record<string, string>>({})
+  const draftKey = JSON.stringify([preset.id, setup.id])
+  const instruction = drafts[draftKey] ?? (revealed ? coaching(preset, setup).drill : '')
+  const [overflow, setOverflow] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    const card = cardRef.current
+    if (!dialogOpen || !card) return
+    const measure = () =>
+      setOverflow(card.scrollHeight > card.clientHeight || card.scrollWidth > card.clientWidth)
+    measure()
+    document.fonts.ready.then(() => {
+      if (card.isConnected) measure()
+    })
+  }, [dialogOpen, instruction])
   const [scale, setScale] = useState(1)
   const [downloadFailed, setDownloadFailed] = useState(false)
 
@@ -129,10 +156,17 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
   }
 
   async function downloadCard() {
-    if (!cardRef.current) return
+    const card = cardRef.current
+    if (!card || busy || !instruction.trim()) return
+    setBusy(true)
 
     try {
-      const image = await toPng(cardRef.current, {
+      await document.fonts.ready
+      if (card.scrollHeight > card.clientHeight || card.scrollWidth > card.clientWidth) {
+        setOverflow(true)
+        return
+      }
+      const image = await toPng(card, {
         pixelRatio: 1,
         width: CARD_WIDTH,
         height: CARD_HEIGHT,
@@ -144,12 +178,18 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
       setDownloadFailed(false)
     } catch {
       setDownloadFailed(true)
+    } finally {
+      setBusy(false)
     }
   }
 
   return (
     <>
-      <button className="preset-button map-zoom-button practice-card-trigger" type="button" onClick={openDialog}>
+      <button
+        className="preset-button map-zoom-button practice-card-trigger"
+        type="button"
+        onClick={openDialog}
+      >
         Practice card
       </button>
       <dialog
@@ -163,7 +203,12 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
             <header className="practice-card-dialog-header">
               <h2 id="practice-card-dialog-title">Practice card</h2>
               <div className="practice-card-dialog-actions">
-                <button className="reveal-button practice-card-download" type="button" onClick={downloadCard}>
+                <button
+                  className="reveal-button practice-card-download"
+                  type="button"
+                  disabled={busy || overflow || !instruction.trim()}
+                  onClick={downloadCard}
+                >
                   {downloadFailed ? 'Download failed' : 'Download PNG'}
                 </button>
                 <button
@@ -183,8 +228,10 @@ function PracticeCard({ preset, setup, revealed }: PracticeCardProps) {
               rows={3}
               placeholder="e.g. Clear the C-long shear before the first push"
               value={instruction}
-              onChange={(event) => setInstruction(event.currentTarget.value)}
+              disabled={busy}
+              onChange={(event) => setDrafts({ ...drafts, [draftKey]: event.currentTarget.value })}
             />
+            {overflow && <span role="alert">Shorten the instruction to fit the card.</span>}
             <div className="practice-card-preview" ref={previewRef}>
               <div
                 className="practice-card-frame"

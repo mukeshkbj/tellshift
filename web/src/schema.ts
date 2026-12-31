@@ -43,6 +43,8 @@ export interface Frozen {
 }
 
 export type Label =
+  | 'one_map'
+  | 'sensitive'
   | 'holds'
   | 'dropped'
   | 'declined_uncertain'
@@ -54,6 +56,7 @@ export interface Revealed {
   k: number
   n: number
   any: number
+  later_range?: [number, number]
   maps: number
   label: Label
   label_text: string
@@ -64,6 +67,7 @@ export interface Revealed {
 export interface RoundRow {
   map: number
   round: number
+  outside_window?: boolean
   hit: boolean
   t: number | null
   cast: {

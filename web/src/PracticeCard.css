@@ -186,3 +186,26 @@
   background: var(--panel);
   color: var(--ink);
 }
+.practice-card-download:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.practice-card-dialog [role='alert'] {
+  color: var(--accent);
+}
+.practice-card-artwork > * {
+  flex-shrink: 0;
+}
+.practice-card-artwork {
+  padding: 48px;
+  gap: 16px;
+}
+.practice-card-map {
+  align-self: center;
+}
+.practice-card-counts {
+  font-size: 34px;
+}
+.practice-card-dialog-header {
+  flex-wrap: wrap;
+}

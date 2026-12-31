@@ -461,3 +461,120 @@
     min-height: 70dvh;
   }
 }
+.evidence-marker.is-late {
+  border: 2px solid var(--ink-2);
+  transform: rotate(45deg) scale(0.7);
+}
+.scout-question,
+.period {
+  color: var(--ink-2);
+}
+.period {
+  font-size: 13px;
+  padding-top: var(--s2);
+}
+.preset-switcher button::before {
+  content: attr(data-mode) ' · ';
+  color: var(--ink-2);
+}
+.setup-detail-result {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+}
+.setup-detail-label,
+.coach-note strong {
+  color: var(--accent);
+}
+.coach-note {
+  margin-block: var(--s2);
+}
+.coach-note strong {
+  margin-right: var(--s2);
+}
+.confidence {
+  color: var(--ink-2);
+}
+.confidence summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.confidence p {
+  max-width: 80ch;
+  margin: var(--s2) 0;
+}
+.setup-detail-actions {
+  margin-top: var(--s2);
+}
+.app-main {
+  overflow-y: auto;
+}
+.map-wrapper {
+  min-height: 320px;
+}
+@media (max-width: 799px) {
+  .app-header {
+    gap: var(--s2);
+    padding: var(--s3);
+  }
+  .scout-question {
+    display: none;
+  }
+  .app-header .preset-button {
+    padding: var(--s1) var(--s2);
+  }
+  .app-aside {
+    display: contents;
+  }
+  .app-layout {
+    padding: var(--s3);
+  }
+  .app-layout .app-aside h2,
+  .app-layout .app-aside p {
+    margin: 0;
+  }
+  .setup-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: var(--s2);
+  }
+  .setup-row {
+    font-size: 14px;
+    padding: var(--s2);
+  }
+  .app-main {
+    padding: var(--s2) 0;
+    overflow: visible;
+  }
+  .evidence-list {
+    order: 1;
+    min-width: 0;
+  }
+  .map-wrapper .map-view {
+    height: clamp(320px, 52dvh, 520px);
+    min-height: 320px;
+  }
+  .match-strip {
+    padding-top: 18px;
+  }
+  .match-strip-cutoff-label {
+    inset-block-start: -18px;
+  }
+  .setup-detail-actions {
+    gap: var(--s1);
+  }
+}
+
+@media (min-width: 800px) {
+  .setup-detail {
+    margin-bottom: var(--s2);
+  }
+  .map-toolbar {
+    margin-top: -48px;
+    align-self: end;
+  }
+  .setup-detail-actions {
+    padding-right: 140px;
+  }
+}

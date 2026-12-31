@@ -1,5 +1,7 @@
 # TellShift Implementation Plan (revision 3)
 
+> Historical planning document. For current labels and evidence rules see [the implemented methodology](../methodology.md).
+
 > **For Claude:** REQUIRED SUB-SKILL: Use `executing-plans` to implement task-by-task.
 
 **Goal:** Ship a Category 1 submission by **10 Jan 2027**. The hard deadline is 12 Jan 2027, 19:00 GMT. The scope is one Lotus screen: a frozen report, a reveal of later maps, and a practice card.

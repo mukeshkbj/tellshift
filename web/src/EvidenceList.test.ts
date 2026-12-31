@@ -55,3 +55,14 @@ describe('EvidenceList', () => {
     expect(revealedMarkup).toContain('Copy jump list')
   })
 })
+it('distinguishes an outside-window cast from a missing cast', () => {
+  const late = { ...setup.rounds[0], hit: false, cast: null, outside_window: true, t: 33 }
+  const markup = renderToStaticMarkup(
+    createElement(EvidenceList, {
+      preset,
+      setup: { ...setup, rounds: [late] },
+      revealed: false,
+    }),
+  )
+  expect(markup).toContain('Late · 0:33 after barriers')
+})

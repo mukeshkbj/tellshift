@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import fixture from './fixtures/preset.json'
-import type { Preset } from './schema'
+import type { Preset, Setup } from './schema'
 
 vi.mock('./data', () => ({ presets: [], outline: {} }))
 
@@ -31,7 +31,7 @@ describe('SetupDetail', () => {
     expect(markup).not.toContain('2 Apr')
     expect(markup).toContain('Hidden')
     expect(markup).not.toContain('Silver Comets')
-    expect(markup).toContain('Frozen on the first 1 maps: 1/3 defense rounds.')
+    expect(markup).toContain('Frozen on the first 1 map: 1/3 defense rounds.')
     expect(markup).toContain('Reveal later maps')
   })
 
@@ -102,4 +102,27 @@ describe('SetupDetail', () => {
     expect(markup).not.toContain('1/3 → 2/0')
     expect(markup).not.toContain('Any Nebula cast')
   })
+})
+it('discloses anchor sensitivity and shuffle results only after reveal', () => {
+  const selected: Setup = {
+    ...setup,
+    revealed: {
+      ...setup.revealed,
+      label: 'sensitive',
+      later_range: [0, 2],
+      delta_pts: -14,
+    },
+  }
+  const render = (revealed: boolean) =>
+    renderToStaticMarkup(
+      createElement(SetupDetail, {
+        preset,
+        setup: selected,
+        revealed,
+        onReveal: () => undefined,
+      }),
+    )
+  expect(render(false)).not.toContain('map splits')
+  expect(render(true)).toContain('0–2 matches')
+  expect(render(true)).toContain('27.0% of map splits')
 })

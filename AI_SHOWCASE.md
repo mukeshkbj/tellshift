@@ -76,3 +76,9 @@ This file records each agent task: the goal, the tool, the prompt, what the agen
 - **Review loop:** screenshots showed the evidence list cut off with its copy button hidden, the card preview running off the dialog, the anchor marker covering the "B SITE" label, and empty space on the card. Two polish steps fixed them.
 - **Guidelines worked:** after the `.junie/guidelines.md` update, Junie checked for `web/web/` itself, and no new test mocked React.
 - **Milestone:** R8 completes the minimum shippable version: frozen report, reveal, evidence, practice card.
+
+### 2026-12-31 — R9 review and corrections
+
+Muse Ember flagged a tie in setup selection. The independent OpenCode review highlighted instruction carry-over and clipping. Codex reproduced the tied outcomes against the match data and the UI problems in Chrome. Codex implemented these revisions in T3 Code. The WebStorm and Junie evidence above covers the earlier implementation.
+
+One correction changed the interpretation of a result. Three candidate positions explained six earlier Razorvine rounds equally well but gave one to three later matches. The revised UI discloses that range. A separate test checks that reversing the cast input preserves the selected anchor and counts.

@@ -34,10 +34,7 @@ function mapsWithRounds(preset: Preset, setup: Setup, revealed: boolean): MapRou
   return preset.maps
     .map((map, index) => ({ index, map, rounds: roundsByMap.get(index) ?? [] }))
     .filter(({ map, rounds }) => (revealed || !map.later) && rounds.length > 0)
-    .sort(
-      (left, right) =>
-        left.map.date.localeCompare(right.map.date) || left.index - right.index,
-    )
+    .sort((left, right) => left.map.date.localeCompare(right.map.date) || left.index - right.index)
     .map((group) => ({ ...group, rounds: group.rounds.sort((a, b) => a.round - b.round) }))
 }
 
@@ -60,6 +57,7 @@ function formatDate(value: string): string {
 }
 
 function markerClass(round: RoundRow): string {
+  if (round.outside_window) return 'evidence-marker is-late'
   if (round.hit) return 'evidence-marker is-matched'
   if (round.cast === null) return 'evidence-marker is-no-cast'
   return 'evidence-marker is-elsewhere'
@@ -106,14 +104,23 @@ function EvidenceList({ preset, setup, revealed }: EvidenceListProps) {
           type="button"
           onClick={copyJumpList}
         >
-          {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : 'Copy jump list'}
+          {copyState === 'copied'
+            ? 'Copied'
+            : copyState === 'failed'
+              ? 'Copy failed'
+              : 'Copy jump list'}
         </button>
       </div>
-      <p className="evidence-legend" aria-label="● matched setup  ○ cast elsewhere  – no cast">
+      <p
+        className="evidence-legend"
+        aria-label="● matched setup  ○ other opening cast  + outside window  – no cast"
+      >
         <span className="evidence-marker is-matched" aria-hidden="true" />
         <span>matched setup</span>
         <span className="evidence-marker is-elsewhere" aria-hidden="true" />
-        <span>cast elsewhere</span>
+        <span>other opening cast</span>
+        <span className="evidence-marker is-late" aria-hidden="true" />
+        <span>outside window</span>
         <span className="evidence-marker is-no-cast" aria-hidden="true" />
         <span>no cast</span>
       </p>
@@ -130,7 +137,13 @@ function EvidenceList({ preset, setup, revealed }: EvidenceListProps) {
                   <li className="evidence-round" key={`${round.map}-${round.round}`}>
                     <span className={markerClass(round)} aria-hidden="true" />
                     <span className="evidence-round-number">R{round.round}</span>
-                    <span className="evidence-round-timing">{formatTiming(round.t)}</span>
+                    <span className="evidence-round-timing">
+                      {round.outside_window
+                        ? round.t === null
+                          ? 'Timing unknown'
+                          : 'Late · ' + formatTiming(round.t)
+                        : formatTiming(round.t)}
+                    </span>
                   </li>
                 ))}
               </ul>

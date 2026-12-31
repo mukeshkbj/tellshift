@@ -28,11 +28,7 @@ interface MapViewProps {
   preserveAspectRatio?: 'xMidYMid meet' | 'xMidYMid slice'
 }
 
-function MapView({
-  children,
-  focus = null,
-  preserveAspectRatio = 'xMidYMid meet',
-}: MapViewProps) {
+function MapView({ children, focus = null, preserveAspectRatio = 'xMidYMid meet' }: MapViewProps) {
   const { bounds } = outline
   const path = outline.rings
     .map((ring) => {
@@ -68,6 +64,10 @@ function MapView({
       {children}
       {outline.labels.map((label, index) => {
         const point = toSvg(label, bounds)
+        // Move text, never the measured cast or outline.
+        const overlaps =
+          focus && Math.abs(label.x - focus.x) < 620 && Math.abs(label.y - focus.y) < 340
+        if (overlaps) point.y = toSvg(focus, bounds).y + (label.y > focus.y ? -400 : 505)
         return (
           <text
             key={`${label.text}-${index}`}

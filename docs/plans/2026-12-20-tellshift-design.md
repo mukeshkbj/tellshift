@@ -1,5 +1,7 @@
 # TellShift: design (revision 3)
 
+> Historical planning document. For current labels and evidence rules see [the implemented methodology](../methodology.md).
+
 Date: 2026-12-20. Category 1 (VALORANT / Game Changers tactical scouting). Facts about the hackathon are in [../hackathon-brief.md](../hackathon-brief.md).
 
 ## Revision 3 (2026-12-30): scope for the last 11 days

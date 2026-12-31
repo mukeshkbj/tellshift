@@ -42,6 +42,8 @@ Repo: https://github.com/mukeshkbj/tellshift (public, MIT detected by GitHub).
 - 2026-12-31 R7 and R8 done with Junie (fa215e0 to the step 2b commit): evidence list, copy jump list, practice card PNG (1080×1350, checked by download). 24 web tests pass. **Minimum shippable version complete (plan target was 5 Jan).**
 - 2026-12-31 R9 hosted on MMHV via Tailscale Funnel. Public HTML, CSS and JS match the local build with Tailscale stopped on the client. Fresh clone using the existing GRID checkout reproduced the entire dist directory byte for byte. 28 pipeline and 24 web tests passed. Cloudflare backup pending Pages edit access.
 
+- 2026-12-31 R9.1–R9.4 implemented and checked locally. Stable anchor selection, tied-anchor ranges, late-only casts, one-map verdict, isolated drafts, export fit checks, mobile evidence order, confidence details and role-specific drills. 32 pipeline tests and 28 web tests pass. Local Chrome checks cover all six setups at 320, 390 and 1440 CSS pixels. MMHV still serves the preceding build.
+
 ## Waiting on the user
 - Join the Cloud9 Discord.
 - R0: interpreter set and 15/15 tests passed in PyCharm (30 Dec 15:33, from PyCharm test history).
