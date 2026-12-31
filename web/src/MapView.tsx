@@ -25,9 +25,14 @@ export function viewBoxFor(bounds: Bounds, focus: Coordinate | null): string {
 interface MapViewProps {
   children?: ReactNode
   focus?: Coordinate | null
+  preserveAspectRatio?: 'xMidYMid meet' | 'xMidYMid slice'
 }
 
-function MapView({ children, focus = null }: MapViewProps) {
+function MapView({
+  children,
+  focus = null,
+  preserveAspectRatio = 'xMidYMid meet',
+}: MapViewProps) {
   const { bounds } = outline
   const path = outline.rings
     .map((ring) => {
@@ -49,7 +54,7 @@ function MapView({ children, focus = null }: MapViewProps) {
     <svg
       className="map-view"
       viewBox={viewBoxFor(bounds, focus)}
-      preserveAspectRatio="xMidYMid meet"
+      preserveAspectRatio={preserveAspectRatio}
       role="img"
       aria-label="Lotus outline"
     >

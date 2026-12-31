@@ -343,6 +343,13 @@
   color: var(--ink-2);
 }
 
+.setup-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
 .reveal-button {
   min-height: 40px;
   padding: var(--s2) var(--s3);

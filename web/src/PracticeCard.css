@@ -1,0 +1,171 @@
+.practice-card-trigger {
+  min-height: 40px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.practice-card-dialog {
+  width: min(920px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.practice-card-dialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+
+.practice-card-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s5);
+}
+
+.practice-card-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.practice-card-dialog-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.practice-card-instruction-label {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.practice-card-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 72px;
+  padding: var(--s3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.practice-card-dialog textarea::placeholder {
+  color: var(--ink-3);
+}
+
+.practice-card-preview {
+  width: 100%;
+  overflow: hidden;
+}
+
+.practice-card-frame {
+  position: relative;
+  flex: none;
+}
+
+.practice-card-scaled {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1080px;
+  height: 1350px;
+  transform-origin: top left;
+}
+
+.practice-card-artwork {
+  box-sizing: border-box;
+  display: flex;
+  width: 1080px;
+  height: 1350px;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+  padding: 64px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+}
+
+.practice-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--ink-2);
+  font-size: 24px;
+}
+
+.practice-card-artwork .practice-card-title {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.practice-card-map {
+  width: 952px;
+  height: 560px;
+  flex: none;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.practice-card-map .map-view {
+  width: 952px;
+  height: 560px;
+  min-height: 560px;
+}
+
+.practice-card-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-card-artwork .practice-card-instruction {
+  margin: 0;
+  color: var(--ink);
+  font-size: 36px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.practice-card-instruction.is-placeholder {
+  color: var(--ink-3);
+}
+
+.practice-card-rounds {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 24px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.practice-card-footer {
+  margin-block-start: auto;
+  color: var(--ink-3);
+  font-size: 18px;
+}
+
+.practice-card-download {
+  align-self: flex-end;
+  min-height: 40px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+}

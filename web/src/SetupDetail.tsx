@@ -1,4 +1,5 @@
 import type { Preset, Setup } from './schema'
+import PracticeCard from './PracticeCard'
 
 interface SetupDetailProps {
   preset: Preset
@@ -83,32 +84,40 @@ function SetupDetail({ preset, setup, revealed, onReveal }: SetupDetailProps) {
         })}
       </div>
       {revealed ? (
-        <div className="setup-detail-result">
-          <span className="setup-detail-label">{setup.revealed.label_text}</span>
-          {setup.revealed.n > 0 && (
-            <>
-              <p className="setup-detail-counts">
-                {setup.frozen.k}/{setup.frozen.n} → {setup.revealed.k}/{setup.revealed.n}
-                {setup.revealed.delta_pts !== null && (
-                  <span> ({formatDelta(setup.revealed.delta_pts)})</span>
-                )}
-              </p>
-              <p className="setup-detail-any">
-                Any {capitalize(setup.ability)} cast: {setup.frozen.any}/{setup.frozen.n} →{' '}
-                {setup.revealed.any}/{setup.revealed.n}
-              </p>
-            </>
-          )}
-        </div>
+        <>
+          <div className="setup-detail-result">
+            <span className="setup-detail-label">{setup.revealed.label_text}</span>
+            {setup.revealed.n > 0 && (
+              <>
+                <p className="setup-detail-counts">
+                  {setup.frozen.k}/{setup.frozen.n} → {setup.revealed.k}/{setup.revealed.n}
+                  {setup.revealed.delta_pts !== null && (
+                    <span> ({formatDelta(setup.revealed.delta_pts)})</span>
+                  )}
+                </p>
+                <p className="setup-detail-any">
+                  Any {capitalize(setup.ability)} cast: {setup.frozen.any}/{setup.frozen.n} →{' '}
+                  {setup.revealed.any}/{setup.revealed.n}
+                </p>
+              </>
+            )}
+          </div>
+          <div className="setup-detail-actions">
+            <PracticeCard preset={preset} setup={setup} revealed={revealed} />
+          </div>
+        </>
       ) : (
         <div className="setup-detail-frozen">
           <p>
             Frozen on the first {preset.cutoff_index} maps: {setup.frozen.k}/{setup.frozen.n} defense
             rounds.
           </p>
-          <button className="reveal-button" type="button" onClick={onReveal}>
-            Reveal later maps
-          </button>
+          <div className="setup-detail-actions">
+            <button className="reveal-button" type="button" onClick={onReveal}>
+              Reveal later maps
+            </button>
+            <PracticeCard preset={preset} setup={setup} revealed={revealed} />
+          </div>
         </div>
       )}
     </section>
