@@ -8,7 +8,11 @@ Each step is one Junie prompt. Run them in order. After each step, run its check
 
 1. Open WebStorm. Choose **File → Open** and pick the repo root: `~/.t3/projects/jetbrain`. Open the root, not `web/`, so Junie reads `.junie/guidelines.md` and the docs.
 2. If WebStorm asks, choose **Trust Project**.
-3. **Settings → Languages & Frameworks → Node.js**: set the Node interpreter to `~/.nvm/versions/node/v24.23.0/bin/node` and the package manager to `pnpm` (`/opt/homebrew/bin/pnpm`).
+3. Check Node in the WebStorm terminal (**View → Tool Windows → Terminal**):
+   ```
+   node -v && pnpm -v
+   ```
+   Expected: `v24.23.0` and `10.14.0`. Junie runs its commands in this terminal, so this is enough. The Node.js settings page is optional: open **Settings** (⌘,), type `Node.js` in the search box, and pick `~/.nvm/versions/node/v24.23.0/bin/node` from the interpreter list. In the file picker, press ⌘⇧. to show the hidden `.nvm` folder. If the search finds no Node.js page, check the window title: the project may have opened in PyCharm, not WebStorm.
 4. Open Junie from the right tool window bar. Make sure you are signed in (AI Ultimate).
 5. Check that the pipeline output exists. In the WebStorm terminal:
    ```
